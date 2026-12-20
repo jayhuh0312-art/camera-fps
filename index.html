@@ -146,7 +146,7 @@ updateAmmo();drawAim();
  if(!canvas||!window.THREE)return;
  const T=window.THREE, scene=new T.Scene();
  const camera=new T.PerspectiveCamera(35,1,.1,100);
- camera.position.set(-.72,.10,8.8);
+ camera.position.set(-2.35,.16,8.8);
  camera.lookAt(-.12,-.02,-1.25);
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -227,30 +227,35 @@ updateAmmo();drawAim();
  for(let i=0;i<18;i++)box(gun,.30,.025,.035,steel,0,.392,-.47+i*.043);
  // Full-length, physically hollow tube optic. Both ends remain open so the
  // live camera image is visible through the actual 3D scope body.
- const optic=new T.Group();optic.position.set(0,.61,-.02);gun.add(optic);
+ const optic=new T.Group();optic.position.set(0,.72,.04);optic.rotation.y=-.62;gun.add(optic);
  // Clearly visible 4x-style telescopic optic: long tube, flared objective bell,
  // thick ocular eyecup, adjustment turrets and a raised Picatinny mount.
- const scopeTube=new T.Mesh(new T.CylinderGeometry(.235,.235,1.18,48,1,true),black);
+ const scopeTube=new T.Mesh(new T.CylinderGeometry(.255,.255,1.32,48,1,true),black);
  scopeTube.rotation.x=Math.PI/2;optic.add(scopeTube);
  // Objective bell at the far end and the wider rubber eyecup at the viewing end.
- const objective=new T.Mesh(new T.CylinderGeometry(.315,.235,.38,48,1,true),black);
- objective.rotation.x=Math.PI/2;objective.position.z=-.69;optic.add(objective);
- const ocular=new T.Mesh(new T.CylinderGeometry(.285,.235,.30,48,1,true),rubber);
- ocular.rotation.x=Math.PI/2;ocular.position.z=.72;optic.add(ocular);
- ring(optic,.315,.045,steel,0,0,-.88);
- ring(optic,.285,.045,steel,0,0,.87);
- ring(optic,.235,.028,receiverEdge,0,0,-.48);
- ring(optic,.235,.028,receiverEdge,0,0,.48);
+ const objective=new T.Mesh(new T.CylinderGeometry(.34,.255,.42,48,1,true),black);
+ objective.rotation.x=Math.PI/2;objective.position.z=-.77;optic.add(objective);
+ const ocular=new T.Mesh(new T.CylinderGeometry(.31,.255,.34,48,1,true),rubber);
+ ocular.rotation.x=Math.PI/2;ocular.position.z=.78;optic.add(ocular);
+ ring(optic,.34,.05,steel,0,0,-.98);
+ ring(optic,.31,.05,steel,0,0,.96);
+ ring(optic,.255,.032,receiverEdge,0,0,-.52);
+ ring(optic,.255,.032,receiverEdge,0,0,.52);
  // Inner concentric rims make the open bore legible; no opaque lens disc blocks it.
- ring(optic,.225,.016,darkSteel,0,0,-.85);
- ring(optic,.205,.016,darkSteel,0,0,.84);
+ ring(optic,.24,.018,darkSteel,0,0,-.94);
+ ring(optic,.22,.018,darkSteel,0,0,.92);
  const scopeDot=new T.Mesh(new T.SphereGeometry(.009,12,8),new T.MeshBasicMaterial({color:0xff3b32}));
  scopeDot.position.set(0,0,-.02);optic.add(scopeDot);
  // Raised twin-piece mount and clamp feet.
- box(optic,.22,.15,.24,black,0,-.22,-.02);
- box(optic,.20,.055,.22,receiverEdge,0,-.30,-.02);
+ box(optic,.30,.20,.34,black,0,-.28,-.02);
+ box(optic,.28,.065,.32,receiverEdge,0,-.40,-.02);
  box(optic,.075,.12,.20,black,-.13,-.18,.30);
  box(optic,.075,.12,.20,black,.13,-.18,-.30);
+ // Solid, clearly visible optic shell and front lens catch light from the player's view.
+ const scopeHousing=new T.Mesh(new T.CylinderGeometry(.255,.255,1.24,40,1,true),receiverEdge);
+ scopeHousing.rotation.x=Math.PI/2;optic.add(scopeHousing);
+ const objectiveGlass=new T.Mesh(new T.CircleGeometry(.285,40),new T.MeshPhysicalMaterial({color:0x31483d,metalness:.25,roughness:.16,transparent:true,opacity:.72,clearcoat:1}));
+ objectiveGlass.position.z=-.985;optic.add(objectiveGlass);
  // Large, knurled elevation and windage turrets.
  cyl(optic,.09,.09,.16,darkSteel,0,.20,-.02,'y');
  cyl(optic,.072,.072,.065,steel,0,.29,-.02,'y');
