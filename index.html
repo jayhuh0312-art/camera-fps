@@ -51,7 +51,7 @@ function playFx(kind){
   if(audioCtx.state==='suspended')audioCtx.resume();
   const ctx=audioCtx,t=ctx.currentTime;
   if(kind==='shot'){
-   // Layered fictional game SFX: sharp transient, low body, mechanical tail and short room reflection.
+   // Designed game report: sharp broadband crack, resonant metallic body and distant low-frequency tail.
    const makeNoise=(duration,filterType,frequency,q,volume,delay=0)=>{
     const length=Math.floor(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
     for(let i=0;i<length;i++){const p=i/length;data[i]=(Math.random()*2-1)*Math.pow(1-p,filterType==='highpass'?3.8:2.2);}
@@ -60,15 +60,16 @@ function playFx(kind){
     gain.gain.setValueAtTime(.0001,t+delay);gain.gain.exponentialRampToValueAtTime(volume,t+delay+.002);gain.gain.exponentialRampToValueAtTime(.0001,t+delay+duration);
     src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(t+delay);src.stop(t+delay+duration);
    };
-   makeNoise(.075,'highpass',1800,.7,.24);
-   makeNoise(.19,'lowpass',520,.8,.28,.004);
-   makeNoise(.13,'bandpass',1050,1.2,.09,.018);
+   makeNoise(.045,'highpass',3200,.55,.34);
+   makeNoise(.22,'lowpass',260,.65,.38,.003);
+   makeNoise(.11,'bandpass',1450,2.8,.17,.006);
+   makeNoise(.34,'bandpass',430,.75,.075,.045);
    const sub=ctx.createOscillator(),subGain=ctx.createGain(),subFilter=ctx.createBiquadFilter();
-   sub.type='sine';sub.frequency.setValueAtTime(82,t);sub.frequency.exponentialRampToValueAtTime(38,t+.16);
+   sub.type='sine';sub.frequency.setValueAtTime(58,t);sub.frequency.exponentialRampToValueAtTime(29,t+.20);
    subFilter.type='lowpass';subFilter.frequency.value=150;
-   subGain.gain.setValueAtTime(.0001,t);subGain.gain.exponentialRampToValueAtTime(.32,t+.004);subGain.gain.exponentialRampToValueAtTime(.0001,t+.18);
+   subGain.gain.setValueAtTime(.0001,t);subGain.gain.exponentialRampToValueAtTime(.42,t+.003);subGain.gain.exponentialRampToValueAtTime(.0001,t+.22);
    sub.connect(subFilter);subFilter.connect(subGain);subGain.connect(ctx.destination);sub.start(t);sub.stop(t+.19);
-   makeNoise(.28,'bandpass',620,.55,.045,.055);
+   makeNoise(.42,'bandpass',310,.9,.065,.075);
   }else if(kind==='reload'){
    // Layered, stylized mechanical handling Foley; deliberately synthetic game audio.
    const click=(at,pitch,level,duration=.075)=>{
@@ -134,7 +135,12 @@ updateAmmo();drawAim();
  const key=new T.DirectionalLight(0xfff1df,3.3);key.position.set(-4,5,7);scene.add(key);
  const fill=new T.DirectionalLight(0xc7c9c0,1.45);fill.position.set(4,1,3);scene.add(fill);
  const rim=new T.DirectionalLight(0xb6b8a8,1.7);rim.position.set(-2,3,-5);scene.add(rim);
- const mat=(color,metalness=0,roughness=.5)=>new T.MeshStandardMaterial({color,metalness,roughness});
+ // Fine, subtle surface grain keeps large polymer and metal panels from looking like smooth toys.
+ const grainCanvas=document.createElement('canvas');grainCanvas.width=128;grainCanvas.height=128;
+ const grainCtx=grainCanvas.getContext('2d');const grain=grainCtx.createImageData(128,128);
+ for(let i=0;i<grain.data.length;i+=4){const n=105+Math.random()*95;grain.data[i]=n;grain.data[i+1]=n;grain.data[i+2]=n;grain.data[i+3]=255;}
+ grainCtx.putImageData(grain,0,0);const grainTex=new T.CanvasTexture(grainCanvas);grainTex.wrapS=grainTex.wrapT=T.RepeatWrapping;grainTex.repeat.set(3,3);grainTex.colorSpace=T.NoColorSpace;
+ const mat=(color,metalness=0,roughness=.5)=>new T.MeshStandardMaterial({color,metalness,roughness,bumpMap:grainTex,bumpScale:.018});
  const receiver=mat(0x171b1a,.62,.36), receiverEdge=mat(0x343a35,.58,.34), black=mat(0x090c0b,.18,.58), polymer=mat(0x292d25,.04,.78), rubber=mat(0x171a17,.01,.94), steel=mat(0x555b55,.72,.3), darkSteel=mat(0x252a27,.72,.38), bronze=mat(0x625c4c,.45,.48), glass=new T.MeshPhysicalMaterial({color:0x6c7565,metalness:.18,roughness:.16,transparent:true,opacity:.52,clearcoat:1,clearcoatRoughness:.08}), lens=new T.MeshPhysicalMaterial({color:0x303a32,metalness:.25,roughness:.12,transparent:true,opacity:.82,clearcoat:1}), glove=mat(0x111512,.02,.88), glovePad=mat(0x272c27,.08,.82), fabric=mat(0x252a24,.02,.96), seam=mat(0x50564d,.05,.9);
  const gun=new T.Group();scene.add(gun);
  function box(p,w,h,d,m,x,y,z){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o;}
@@ -169,6 +175,19 @@ updateAmmo();drawAim();
    box(gun,.025,.035,.07,steel,-.354,.01,z);
    box(gun,.025,.035,.07,steel,.354,.01,z);
  }
+ // Receiver hardware: recessed fasteners, stamped seams and rail teeth.
+ for(const side of [-1,1]){
+   for(const z of [-.31,.22]){
+     cyl(gun,.035,.035,.018,steel,side*.382,.17,z,'x',16);
+     box(gun,.018,.012,.075,black,side*.395,.17,z);
+   }
+   box(gun,.035,.045,.62,black,side*.345,.285,-.72);
+   for(let i=0;i<10;i++)box(gun,.045,.025,.035,steel,side*.355,.31,-.46-i*.065);
+ }
+ // Subtle stamped reinforcement ribs and control details.
+ for(let i=0;i<5;i++)box(gun,.012,.19,.025,receiverEdge,-.378,.015,-.62-i*.13);
+ box(gun,.055,.035,.30,black,0,.30,-.76);
+ box(gun,.035,.025,.26,steel,0,.325,-.76);
  // Gas tube and long barrel, kept visually aligned with the center reticle.
  cyl(gun,.105,.105,2.18,darkSteel,0,.025,-2.75);
  cyl(gun,.16,.16,.24,black,0,.025,-1.96);
@@ -215,7 +234,7 @@ updateAmmo();drawAim();
  box(gun,.18,.34,.17,rubber,-.02,-.46,-1.42);
  // Forearms and detailed tactical gloves: layered cuffs, padded knuckles,
  // finger joints, stitched panels and subtle fabric folds.
- const leftArm=new T.Group();gun.add(leftArm);
+ const leftArm=new T.Group();gun.add(leftArm);leftArm.visible=false;
  const ls=ball(leftArm,-.55,-1.12,-.72,.43,.76,.52,fabric);ls.rotation.z=-.22;
  ball(leftArm,-.39,-.54,-1.34,.31,.25,.40,glove);
  for(let i=0;i<4;i++){
@@ -232,7 +251,7 @@ updateAmmo();drawAim();
  box(leftArm,.45,.035,.27,seam,-.55,-.69,-.91);
  const lthumb=ball(leftArm,-.12,-.57,-1.46,.12,.11,.30,glove);lthumb.rotation.y=-.25;
  box(leftArm,.12,.045,.20,glovePad,-.14,-.53,-1.47);
- const rightArm=new T.Group();gun.add(rightArm);
+ const rightArm=new T.Group();gun.add(rightArm);rightArm.visible=false;
  const rs=ball(rightArm,.62,-1.12,.62,.45,.78,.52,fabric);rs.rotation.z=.2;
  ball(rightArm,.37,-.53,.47,.32,.27,.38,glove);
  for(let i=0;i<4;i++){
@@ -280,11 +299,7 @@ updateAmmo();drawAim();
    // During reload the support hand leaves the foregrip, reaches the magazine,
    // holds it briefly, then returns to the handguard. The firing hand braces the grip.
    const reachIn=rt>=.16&&rt<.48?Math.min(1,(rt-.16)/.20):rt>=.48&&rt<.78?1:rt>=.78&&rt<1.08?Math.max(0,1-(rt-.78)/.30):0;
-   leftArm.position.set(.16*reachIn,-.34*reachIn,1.20*reachIn);
-   leftArm.rotation.set(-.18*reachIn,.10*reachIn,.20*reachIn);
-   const rightMove=rt>=.78&&rt<1.12?Math.sin(Math.PI*(rt-.78)/.34):0;
-   rightArm.position.set(-.035*rightMove,.035*rightMove,-.10*rightMove);
-   rightArm.rotation.set(.10*rightMove,0,-.08*rightMove);
+   // Hands are intentionally hidden: this build presents a clean weapon-only view.
    const idleX=.96,aimX=.18,idleY=-1.12,aimY=-.64,idleZ=-.10,aimZ=.26;
    gun.position.set(idleX+(aimX-idleX)*aim, idleY+(aimY-idleY)*aim+Math.sin(t*1.55)*.012+dip+kick*.48, idleZ+(aimZ-idleZ)*aim+kick*.42);
    gun.rotation.set(idleRotation.x+(-.018-idleRotation.x)*aim-kick*.23+Math.sin(t*1.55)*.004,idleRotation.y+(.025-idleRotation.y)*aim-kick*.035,idleRotation.z+(-.018-idleRotation.z)*aim+Math.sin(t*1.2)*.003);
@@ -296,7 +311,7 @@ updateAmmo();drawAim();
    renderer.render(scene,camera);
  }
  render();
- window.cameraFPSWeaponKick=()=>{animation.recoil=1;leftArm.position.y+=.018;rightArm.position.y+=.025;};
+ window.cameraFPSWeaponKick=()=>{animation.recoil=1;};
  window.cameraFPSWeaponReload=()=>{animation.reloadAt=clock.getElapsedTime();};
  window.cameraFPSWeaponZoom=(enabled)=>{animation.zoomTarget=enabled?1:0;};
 })();
