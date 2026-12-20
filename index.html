@@ -69,11 +69,32 @@ function playFx(kind){
    subGain.gain.setValueAtTime(.0001,t);subGain.gain.exponentialRampToValueAtTime(.32,t+.004);subGain.gain.exponentialRampToValueAtTime(.0001,t+.18);
    sub.connect(subFilter);subFilter.connect(subGain);subGain.connect(ctx.destination);sub.start(t);sub.stop(t+.19);
    makeNoise(.28,'bandpass',620,.55,.045,.055);
+  }else if(kind==='reload'){
+   // Layered, stylized mechanical handling Foley; deliberately synthetic game audio.
+   const click=(at,pitch,level,duration=.075)=>{
+    const osc=ctx.createOscillator(),tone=ctx.createBiquadFilter(),gain=ctx.createGain();
+    osc.type='triangle';osc.frequency.setValueAtTime(pitch,at);osc.frequency.exponentialRampToValueAtTime(Math.max(65,pitch*.38),at+duration);
+    tone.type='bandpass';tone.frequency.setValueAtTime(pitch*2.1,at);tone.Q.value=1.8;
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(level,at+.003);gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+    osc.connect(tone);tone.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+duration);
+   };
+   const clack=(at,level)=>{
+    const length=Math.floor(ctx.sampleRate*.055),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,3);
+    const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+    src.buffer=buffer;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.9;
+    gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(level,at+.002);gain.gain.exponentialRampToValueAtTime(.0001,at+.055);
+    src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(at);src.stop(at+.056);
+   };
+   click(t,310,.11,.11);clack(t+.015,.12);
+   click(t+.24,720,.075,.065);clack(t+.25,.10);
+   click(t+.56,460,.10,.10);clack(t+.57,.14);
+   click(t+.91,920,.095,.075);clack(t+.92,.13);
   }else{
    const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
-   filter.type='lowpass';filter.frequency.value=kind==='reload'?680:420;
-   osc.type='triangle';osc.frequency.setValueAtTime(kind==='reload'?420:280,t);
-   osc.frequency.exponentialRampToValueAtTime(kind==='reload'?125:140,t+.12);
+   filter.type='lowpass';filter.frequency.value=420;
+   osc.type='triangle';osc.frequency.setValueAtTime(280,t);
+   osc.frequency.exponentialRampToValueAtTime(140,t+.12);
    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.13,t+.006);gain.gain.exponentialRampToValueAtTime(.0001,t+.15);
    osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.16);
   }
