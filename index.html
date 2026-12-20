@@ -258,7 +258,15 @@ updateAmmo();drawAim();
  const flashCore=new T.Mesh(new T.SphereGeometry(.075,16,12),flashInnerMat);flashCore.position.set(0,.025,-4.16);gun.add(flashCore);
  const flareOuter=new T.Mesh(new T.ConeGeometry(.19,.68,9,1),flashMat);flareOuter.rotation.x=-Math.PI/2;flareOuter.position.set(0,.025,-4.48);gun.add(flareOuter);
  const flareInner=new T.Mesh(new T.ConeGeometry(.105,.42,8,1),flashInnerMat);flareInner.rotation.x=-Math.PI/2;flareInner.position.set(0,.025,-4.39);gun.add(flareInner);
- const flashLight=new T.PointLight(0xffa34d,0,3.2);flashLight.position.set(0,.03,-4.12);gun.add(flashLight);
+ const flashLight=new T.PointLight(0xffc06a,0,3.8);flashLight.position.set(0,.03,-4.12);gun.add(flashLight);
+ const flashSpikes=[];
+ for(let i=0;i<6;i++){
+   const spike=new T.Mesh(new T.ConeGeometry(.045,.34,5),flashMat);
+   spike.rotation.x=-Math.PI/2;
+   spike.rotation.z=i*Math.PI/3;
+   spike.position.set(Math.cos(i*Math.PI/3)*.10,.025+Math.sin(i*Math.PI/3)*.10,-4.48);
+   gun.add(spike);flashSpikes.push(spike);
+ }
  const chargingHandle=new T.Group();gun.add(chargingHandle);box(chargingHandle,.16,.055,.11,steel,-.405,.18,.39);
  function resize(){const w=canvas.clientWidth||700,h=canvas.clientHeight||560;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas.parentElement);
@@ -284,7 +292,7 @@ updateAmmo();drawAim();
    flashCore.material.opacity=flash*.95;flashCore.scale.setScalar(.65+flash*1.15);
    flareOuter.material.opacity=flash*.78;flareInner.material.opacity=flash*.96;
    flareOuter.scale.set(0.72+flash*.45,0.65+flash*.9,0.72+flash*.45);
-   flareInner.scale.setScalar(.7+flash*.8);flashLight.intensity=flash*5.8;
+   flareInner.scale.setScalar(.7+flash*.8);flashSpikes.forEach((spike,i)=>{spike.material=flashMat;spike.scale.setScalar(flash*(.65+(i%3)*.18));});flashLight.intensity=flash*7.2;
    renderer.render(scene,camera);
  }
  render();
