@@ -7,7 +7,7 @@
 <title>CAMERA FPS</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1018;--panel:#151e2a;--line:#2a394b;--text:#f3f7fb;--muted:#9aabba;--accent:#75d6c1;--danger:#ff6d6d}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#1b2735;border-radius:13px;padding:12px 15px;font-weight:700}button:active{transform:scale(.97)}button.primary{background:var(--accent);color:#071411;border-color:transparent}button.ghost{background:transparent}.hidden{display:none!important}.screen{min-height:100dvh;padding:22px;display:flex;align-items:center;justify-content:center}.shell{width:min(100%,760px)}.brand{text-align:center;margin-bottom:24px}.brand-mark{font-size:42px}.brand h1{font-size:clamp(30px,7vw,48px);letter-spacing:.12em;margin:6px 0}.brand p,.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#182331,#111923);border:1px solid var(--line);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 18px 55px #0004}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions button{min-height:86px;font-size:16px}.actions small{display:block;color:var(--muted);font-weight:500;margin-top:5px}.field{display:flex;gap:9px;margin-top:10px}.field input{min-width:0;flex:1;background:#0c131c;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;text-transform:uppercase}.section-title{font-weight:800;margin:0 0 12px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0}.choices{display:flex;gap:7px;flex-wrap:wrap}.choices button{padding:9px 12px}.choices button.selected{border-color:var(--accent);color:var(--accent);background:#75d6c11a}.color-dot{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #ffffff55}.aim-preview-wrap{margin:14px 0 10px}.aim-preview-label{font-size:10px;letter-spacing:.16em;color:#9aabba;font-weight:800;margin-bottom:7px}.aim-preview-stage{height:116px;border:1px solid #ffffff24;border-radius:14px;background:radial-gradient(ellipse at center,#283746 0%,#111a25 65%,#0a1119 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.aim-preview-stage:before,.aim-preview-stage:after{content:"";position:absolute;background:#ffffff0c}.aim-preview-stage:before{width:1px;height:100%}.aim-preview-stage:after{height:1px;width:100%}.aim-preview{width:40px;height:40px;z-index:1}.aim-preview-stage span{position:absolute;bottom:7px;right:9px;font-size:9px;color:#ffffff65;letter-spacing:.08em}.hint{font-size:12px;line-height:1.55;color:var(--muted)}.lobby-code{font-size:30px;letter-spacing:.22em;font-weight:900;text-align:center;padding:16px;background:#0b121b;border-radius:14px}.player-list{display:grid;gap:8px}.player{display:flex;justify-content:space-between;padding:11px 13px;border-radius:11px;background:#0d151f}.tag{font-size:11px;color:var(--accent);border:1px solid #75d6c155;padding:3px 7px;border-radius:99px}.game{position:fixed;inset:0;background:#05080c;overflow:hidden}.camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camera-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0005,transparent 25%,transparent 70%,#0005);pointer-events:none}.hud-top{position:absolute;left:16px;right:16px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.health{background:#07101acc;border:1px solid #ffffff35;backdrop-filter:blur(8px);border-radius:12px;padding:9px 12px;margin-left:auto;width:132px}.health strong{font-size:18px}.health small{display:block;color:#c4d0db;font-size:10px;letter-spacing:.08em}.health-line{height:6px;background:#ffffff30;border-radius:9px;margin-top:7px;overflow:hidden}.health-line i{display:block;height:100%;width:100%;background:#52d39a}.ammo-panel{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:104px;color:#fff;text-align:right;text-shadow:0 2px 8px #000;pointer-events:none}.ammo-heading{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.9}.ammo-heading span{display:block;font-size:8px;letter-spacing:.22em;opacity:.65;margin-top:2px}.ammo-main{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;margin-top:3px}.ammo-main strong{font-size:36px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.ammo-main i{height:24px;width:1px;background:#ffffffa8;transform:skew(-15deg)}.ammo-main span{font-size:17px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}.ammo-bars{display:flex;justify-content:flex-end;gap:3px;margin-top:8px;height:14px}.ammo-bars b{display:block;width:3px;height:100%;background:#fff;opacity:.9;transform:skew(-12deg)}.ammo-bars b:nth-child(4n){height:65%;opacity:.6}.ammo-caption{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.1em;opacity:.78;margin-top:4px}.crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;pointer-events:none}.crosshair svg{width:100%;height:100%;overflow:visible}.weapon{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);width:min(68vw,600px);height:62%;pointer-events:none;filter:drop-shadow(0 12px 12px #0009);transition:transform .12s}.weapon svg{width:100%;height:100%;overflow:visible}.weapon{transform-origin:50% 100%;animation:weaponIdle 3.8s ease-in-out infinite}.weapon.recoil{animation:weaponKick .13s ease-out}.weapon.reload{animation:reload .9s cubic-bezier(.2,.7,.25,1)}.weapon.equip{animation:equip .55s cubic-bezier(.2,.8,.2,1)}.weapon.zoomed{transform:translateX(-50%) scale(1.16) translateY(4%)}@keyframes weaponIdle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.25deg}}@keyframes weaponKick{0%{transform:translateX(-50%) translateY(0) rotate(0)}35%{transform:translateX(-50%) translateY(13px) rotate(-2.3deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes reload{0%{transform:translateX(-50%) translateY(0) rotate(0)}18%{transform:translateX(-50%) translateY(12px) rotate(5deg)}48%{transform:translateX(-50%) translateY(24px) rotate(9deg)}72%{transform:translateX(-50%) translateY(5px) rotate(-2deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes equip{0%{transform:translateX(-50%) translateY(55%) rotate(8deg);opacity:.2}100%{transform:translateX(-50%) translateY(0) rotate(0);opacity:1}}.controls{position:absolute;inset:auto 16px max(16px,env(safe-area-inset-bottom));height:145px;pointer-events:none}.control{touch-action:none;user-select:none;-webkit-user-select:none;position:absolute;width:66px;height:66px;border:2px solid #ffffffc9;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;pointer-events:auto;backdrop-filter:blur(1px)}.control:after{content:"";width:12px;height:12px;border:2px solid white;border-radius:50%;opacity:.9}.control span{position:absolute;top:calc(100% + 5px);font-size:10px;text-shadow:0 1px 5px #000;white-space:nowrap}.fire{left:0;bottom:0;width:74px;height:74px;border-color:#ffb2a8}.fire:after{border-color:#ffb2a8}.zoom{left:84px;bottom:82px;width:54px;height:54px}.reload-btn{right:0;bottom:0}.zoom:after{width:10px;height:10px}.flash{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;opacity:0;transform:translate(-50%,-50%);pointer-events:none}.flash.show{animation:flash .16s ease}@keyframes flash{0%{opacity:.8;box-shadow:0 0 35px 18px #ffd27a}100%{opacity:0;box-shadow:0 0 0 0 #ffd27a}}.game-note{position:absolute;left:50%;top:calc(50% + 32px);transform:translateX(-50%);font-size:10px;color:#ffffffa8;text-shadow:0 1px 4px black;white-space:nowrap}.exit{position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));pointer-events:auto;background:#07101acc;padding:9px 12px}.rotate{position:fixed;inset:0;background:#080d14;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}.rotate .phone{font-size:54px;animation:tilt 1.5s infinite alternate}@keyframes tilt{to{transform:rotate(90deg)}}@media(orientation:portrait) and (max-width:900px){body.game-active .rotate{display:flex}}@media(max-width:520px){.screen{padding:16px}.card{padding:16px}.actions{grid-template-columns:1fr}.actions button{min-height:66px}.weapon{width:92vw;height:54%;bottom:-5%}.ammo-panel{right:12px;width:88px}.ammo-main strong{font-size:31px}.controls{height:125px}.control{width:58px;height:58px}.fire{width:68px;height:68px}.zoom{left:76px;bottom:76px;width:48px;height:48px}.ammo{min-width:96px}.health{width:116px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#1b2735;border-radius:13px;padding:12px 15px;font-weight:700}button:active{transform:scale(.97)}button.primary{background:var(--accent);color:#071411;border-color:transparent}button.ghost{background:transparent}.hidden{display:none!important}.screen{min-height:100dvh;padding:22px;display:flex;align-items:center;justify-content:center}.shell{width:min(100%,760px)}.brand{text-align:center;margin-bottom:24px}.brand-mark{font-size:42px}.brand h1{font-size:clamp(30px,7vw,48px);letter-spacing:.12em;margin:6px 0}.brand p,.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#182331,#111923);border:1px solid var(--line);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 18px 55px #0004}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions button{min-height:86px;font-size:16px}.actions small{display:block;color:var(--muted);font-weight:500;margin-top:5px}.field{display:flex;gap:9px;margin-top:10px}.field input{min-width:0;flex:1;background:#0c131c;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;text-transform:uppercase}.section-title{font-weight:800;margin:0 0 12px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0}.choices{display:flex;gap:7px;flex-wrap:wrap}.choices button{padding:9px 12px}.choices button.selected{border-color:var(--accent);color:var(--accent);background:#75d6c11a}.color-dot{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #ffffff55}.aim-preview-wrap{margin:14px 0 10px}.aim-preview-label{font-size:10px;letter-spacing:.16em;color:#9aabba;font-weight:800;margin-bottom:7px}.aim-preview-stage{height:116px;border:1px solid #ffffff24;border-radius:14px;background:radial-gradient(ellipse at center,#283746 0%,#111a25 65%,#0a1119 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.aim-preview-stage:before,.aim-preview-stage:after{content:"";position:absolute;background:#ffffff0c}.aim-preview-stage:before{width:1px;height:100%}.aim-preview-stage:after{height:1px;width:100%}.aim-preview{width:40px;height:40px;z-index:1}.aim-preview-stage span{position:absolute;bottom:7px;right:9px;font-size:9px;color:#ffffff65;letter-spacing:.08em}.hint{font-size:12px;line-height:1.55;color:var(--muted)}.lobby-code{font-size:30px;letter-spacing:.22em;font-weight:900;text-align:center;padding:16px;background:#0b121b;border-radius:14px}.player-list{display:grid;gap:8px}.player{display:flex;justify-content:space-between;padding:11px 13px;border-radius:11px;background:#0d151f}.tag{font-size:11px;color:var(--accent);border:1px solid #75d6c155;padding:3px 7px;border-radius:99px}.game{position:fixed;inset:0;background:#05080c;overflow:hidden}.camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camera-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0005,transparent 25%,transparent 70%,#0005);pointer-events:none}.hud-top{position:absolute;left:16px;right:16px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.health{background:#07101acc;border:1px solid #ffffff35;backdrop-filter:blur(8px);border-radius:12px;padding:9px 12px;margin-left:auto;width:132px}.health strong{font-size:18px}.health small{display:block;color:#c4d0db;font-size:10px;letter-spacing:.08em}.health-line{height:6px;background:#ffffff30;border-radius:9px;margin-top:7px;overflow:hidden}.health-line i{display:block;height:100%;width:100%;background:#52d39a}.ammo-panel{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:104px;color:#fff;text-align:right;text-shadow:0 2px 8px #000;pointer-events:none}.ammo-heading{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.9}.ammo-heading span{display:block;font-size:8px;letter-spacing:.22em;opacity:.65;margin-top:2px}.ammo-main{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;margin-top:3px}.ammo-main strong{font-size:36px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.ammo-main i{height:24px;width:1px;background:#ffffffa8;transform:skew(-15deg)}.ammo-main span{font-size:17px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}.ammo-bars{display:flex;justify-content:flex-end;gap:3px;margin-top:8px;height:14px}.ammo-bars b{display:block;width:3px;height:100%;background:#fff;opacity:.9;transform:skew(-12deg)}.ammo-bars b:nth-child(4n){height:65%;opacity:.6}.ammo-caption{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.1em;opacity:.78;margin-top:4px}.crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;pointer-events:none}.crosshair svg{width:100%;height:100%;overflow:visible}.weapon{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);width:min(78vw,720px);height:70%;pointer-events:none;filter:drop-shadow(0 18px 18px #000b) contrast(1.08) saturate(1.08);transition:transform .12s}.weapon svg{width:100%;height:100%;overflow:visible}.weapon{transform-origin:50% 100%;animation:weaponIdle 3.8s ease-in-out infinite}.weapon.recoil{animation:weaponKick .13s ease-out}.weapon.reload{animation:reload .9s cubic-bezier(.2,.7,.25,1)}.weapon.equip{animation:equip .55s cubic-bezier(.2,.8,.2,1)}.weapon.zoomed{transform:translateX(-50%) scale(1.16) translateY(4%)}@keyframes weaponIdle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.25deg}}@keyframes weaponKick{0%{transform:translateX(-50%) translateY(0) rotate(0)}35%{transform:translateX(-50%) translateY(13px) rotate(-2.3deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes reload{0%{transform:translateX(-50%) translateY(0) rotate(0)}18%{transform:translateX(-50%) translateY(12px) rotate(5deg)}48%{transform:translateX(-50%) translateY(24px) rotate(9deg)}72%{transform:translateX(-50%) translateY(5px) rotate(-2deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes equip{0%{transform:translateX(-50%) translateY(55%) rotate(8deg);opacity:.2}100%{transform:translateX(-50%) translateY(0) rotate(0);opacity:1}}.controls{position:absolute;inset:auto 16px max(16px,env(safe-area-inset-bottom));height:145px;pointer-events:none}.control{touch-action:none;user-select:none;-webkit-user-select:none;position:absolute;width:66px;height:66px;border:2px solid #ffffffc9;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;pointer-events:auto;backdrop-filter:blur(1px)}.control:after{content:"";width:12px;height:12px;border:2px solid white;border-radius:50%;opacity:.9}.control span{position:absolute;top:calc(100% + 5px);font-size:10px;text-shadow:0 1px 5px #000;white-space:nowrap}.fire{left:0;bottom:0;width:74px;height:74px;border-color:#ffb2a8}.fire:after{border-color:#ffb2a8}.zoom{left:84px;bottom:82px;width:54px;height:54px}.reload-btn{right:0;bottom:0}.zoom:after{width:10px;height:10px}.flash{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;opacity:0;transform:translate(-50%,-50%);pointer-events:none}.flash.show{animation:flash .16s ease}@keyframes flash{0%{opacity:.8;box-shadow:0 0 35px 18px #ffd27a}100%{opacity:0;box-shadow:0 0 0 0 #ffd27a}}.game-note{position:absolute;left:50%;top:calc(50% + 32px);transform:translateX(-50%);font-size:10px;color:#ffffffa8;text-shadow:0 1px 4px black;white-space:nowrap}.exit{position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));pointer-events:auto;background:#07101acc;padding:9px 12px}.rotate{position:fixed;inset:0;background:#080d14;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}.rotate .phone{font-size:54px;animation:tilt 1.5s infinite alternate}@keyframes tilt{to{transform:rotate(90deg)}}@media(orientation:portrait) and (max-width:900px){body.game-active .rotate{display:flex}}@media(max-width:520px){.screen{padding:16px}.card{padding:16px}.actions{grid-template-columns:1fr}.actions button{min-height:66px}.weapon{width:92vw;height:54%;bottom:-5%}.ammo-panel{right:12px;width:88px}.ammo-main strong{font-size:31px}.controls{height:125px}.control{width:58px;height:58px}.fire{width:68px;height:68px}.zoom{left:76px;bottom:76px;width:48px;height:48px}.ammo{min-width:96px}.health{width:116px}}
 </style>
 </head>
 <body>
@@ -24,64 +24,134 @@
   <video id="camera" class="camera" autoplay playsinline muted></video><div class="camera-shade"></div>
   <div class="hud-top"><div class="health"><small>PLAYER STATUS</small><strong>100 HP</strong><div class="health-line"><i></i></div></div></div>
   <div class="ammo-panel" aria-label="탄약 정보"><div class="ammo-heading">탄약 <span>AMMO</span></div><div class="ammo-main"><strong id="ammoText">30</strong><i></i><span id="reserveText">150</span></div><div class="ammo-bars" id="ammoBars"></div><div class="ammo-caption"><span>탄창</span><span>예비 탄약</span></div></div><div class="crosshair" id="crosshair"></div><div class="game-note">카메라 연습 화면 · 가상 효과만 표시</div>
-  <div class="weapon" id="weapon"><svg viewBox="0 0 560 430" role="img" aria-label="고해상도 스타일의 가상 전술 소총과 장갑 낀 손"><defs>
-<linearGradient id="wSteel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8796a5"/><stop offset=".16" stop-color="#465563"/><stop offset=".52" stop-color="#202b36"/><stop offset="1" stop-color="#0b1119"/></linearGradient>
-<linearGradient id="wEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7c3ce"/><stop offset=".4" stop-color="#52616f"/><stop offset="1" stop-color="#18222d"/></linearGradient>
-<linearGradient id="wGrip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#53616d"/><stop offset=".45" stop-color="#202b35"/><stop offset="1" stop-color="#0b1118"/></linearGradient>
-<linearGradient id="wGlove" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7c6b4"/><stop offset=".5" stop-color="#9f8977"/><stop offset="1" stop-color="#5e5149"/></linearGradient>
-<linearGradient id="wSleeve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293c50"/><stop offset="1" stop-color="#080f18"/></linearGradient>
-<filter id="wShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="8"/></filter></defs>
-<ellipse cx="280" cy="390" rx="220" ry="24" fill="#000" opacity=".48" filter="url(#wShadow)"/>
-<!-- rear stock and receiver -->
-<path d="M82 194 L165 177 L205 204 L190 274 L130 296 L69 267Z" fill="#17222d" stroke="#8796a4" stroke-width="3"/>
-<path d="M91 206 L155 192 L171 211 L157 259 L111 274 L83 253Z" fill="url(#wGrip)" stroke="#536474" stroke-width="2"/>
-<path d="M174 157 L343 151 L381 180 L372 250 L335 277 L185 262 L151 221Z" fill="url(#wSteel)" stroke="#a3b0bc" stroke-width="3"/>
-<path d="M188 169 L333 164 L357 183 L350 199 L181 204Z" fill="#aab7c1" opacity=".2"/>
-<path d="M178 211 L365 207 L355 248 L190 257 L163 235Z" fill="#17232e" stroke="#687989" stroke-width="2"/>
-<path d="M201 219 L327 216 L321 237 L204 242Z" fill="#344453" stroke="#8999a7" stroke-width="1.5"/>
-<path d="M217 226 L303 224" stroke="#c0cbd4" stroke-width="2" opacity=".55"/>
-<!-- top rail and optic -->
-<path d="M190 147 L354 143 L362 157 L185 165Z" fill="#111a24" stroke="#8a9aa8" stroke-width="2"/>
-<path d="M222 145 L229 119 L302 117 L316 147Z" fill="#1a2733" stroke="#9aa9b6" stroke-width="3"/>
-<path d="M238 123 L293 122 L299 139 L234 141Z" fill="#405363" stroke="#b1bdc7" stroke-width="2"/>
-<path d="M247 126 L284 126 L287 136 L245 137Z" fill="#78a2b7" opacity=".55"/>
-<path d="M253 118 L260 106 L278 106 L286 119" fill="#202d38" stroke="#899aa8" stroke-width="2"/>
-<!-- barrel, muzzle -->
-<path d="M347 177 L504 180 L523 194 L517 219 L361 218Z" fill="url(#wEdge)" stroke="#a9b6c1" stroke-width="3"/>
-<path d="M370 185 L505 188 L509 199 L370 198Z" fill="#101923"/>
-<path d="M504 180 L536 184 L544 198 L536 216 L510 219Z" fill="#293743" stroke="#a9b6c1" stroke-width="2"/>
-<path d="M525 190 L548 192 L548 207 L524 210Z" fill="#080e15" stroke="#7c8b98" stroke-width="2"/>
-<path d="M541 195 L550 196 L550 205 L541 206Z" fill="#b9c4ce"/>
-<!-- foregrip and details -->
-<path d="M367 218 L424 218 L414 278 L376 280 L354 247Z" fill="url(#wGrip)" stroke="#81909d" stroke-width="2"/>
-<path d="M377 230 L412 230 M374 239 L410 239 M372 248 L408 248 M372 257 L405 257" stroke="#9aa8b3" stroke-width="2" opacity=".65"/>
-<path d="M188 258 L335 255 L326 286 L214 300 L182 280Z" fill="#101923" stroke="#748493" stroke-width="2"/>
-<path d="M237 269 L280 267 L288 286 L231 290Z" fill="#344555" stroke="#9eabb6" stroke-width="2"/>
-<path d="M269 281 L319 279 L341 365 Q302 391 258 365Z" fill="url(#wGrip)" stroke="#7d8d9a" stroke-width="3"/>
-<path d="M279 299 L319 297 L327 354 L277 360Z" fill="#111a23" opacity=".8"/>
-<path d="M285 309 L320 307 M287 320 L322 318 M289 331 L324 329 M291 342 L326 340" stroke="#667887" stroke-width="3"/>
-<path d="M208 263 L244 264 L252 281 L231 301 L211 293Z" fill="#0a1119" stroke="#71818e" stroke-width="2"/>
-<!-- hands: sleeves and gloves -->
-<path d="M52 430 Q44 365 76 320 L121 280 L183 286 L198 341 L165 430Z" fill="url(#wSleeve)" stroke="#526779" stroke-width="3"/>
-<path d="M70 360 L125 311 L157 319 L147 345 L106 382Z" fill="#40566a" opacity=".7"/>
-<path d="M389 430 Q389 377 362 333 L340 293 L384 274 L441 309 L489 430Z" fill="url(#wSleeve)" stroke="#526779" stroke-width="3"/>
-<path d="M399 330 L438 348 L460 391" fill="none" stroke="#60768a" stroke-width="5" opacity=".6"/>
-<!-- left glove holding foregrip -->
-<path d="M93 324 Q101 291 129 282 L172 278 Q194 281 199 302 L191 326 L169 344 L145 375 Q128 389 105 373 L84 354Z" fill="url(#wGlove)" stroke="#e1cdb9" stroke-width="3"/>
-<path d="M132 295 Q157 284 178 294 L188 308 L175 321 L144 316Z" fill="#c9b5a2" stroke="#78675b" stroke-width="2"/>
-<path d="M113 329 Q139 315 159 330 L166 347 L145 363 Q125 361 108 348Z" fill="#8b786b" stroke="#ddc7b2" stroke-width="2"/>
-<path d="M105 340 L130 350 M116 321 L141 333 M138 306 L159 317" stroke="#ead7c5" stroke-width="2" opacity=".7"/>
-<!-- right hand on pistol grip -->
-<path d="M356 300 Q373 282 402 288 L431 308 Q450 327 446 350 L430 377 Q413 392 390 376 L364 353 L341 337Z" fill="url(#wGlove)" stroke="#e1cdb9" stroke-width="3"/>
-<path d="M367 300 Q390 290 411 305 L429 324 L417 338 L389 327Z" fill="#cbb8a6" stroke="#79695e" stroke-width="2"/>
-<path d="M367 330 Q390 323 411 342 L417 358 L400 371 L377 354Z" fill="#887568" stroke="#d8c3af" stroke-width="2"/>
-<path d="M388 300 L401 316 M407 311 L421 329 M377 344 L399 360" stroke="#ead8c7" stroke-width="2" opacity=".7"/>
-<!-- fine highlights and markings -->
-<path d="M197 176 L330 172 M196 249 L335 243 M365 190 L496 193" stroke="#d3dde5" stroke-width="2" opacity=".48"/>
-<path d="M204 187 L217 187 M224 187 L237 187 M244 187 L257 187" stroke="#c2ccd5" stroke-width="2"/>
-<circle cx="339" cy="186" r="5" fill="#a9b7c3"/><circle cx="339" cy="186" r="2" fill="#17232e"/>
-<path d="M190 207 L184 223 L197 235" fill="none" stroke="#c1ccd5" stroke-width="2" opacity=".65"/>
-<path d="M304 151 L313 143 L324 150" fill="none" stroke="#c4d0d9" stroke-width="2"/>
+  <div class="weapon" id="weapon"><svg viewBox="0 0 720 560" role="img" aria-label="정교한 가상 전술 소총과 장갑 낀 양손">
+<defs>
+ <linearGradient id="mBody" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#c4d0d9"/><stop offset=".08" stop-color="#697986"/><stop offset=".22" stop-color="#344452"/><stop offset=".52" stop-color="#18242f"/><stop offset=".82" stop-color="#0d151e"/><stop offset="1" stop-color="#050a10"/></linearGradient>
+ <linearGradient id="mTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d2dce3"/><stop offset=".16" stop-color="#728391"/><stop offset=".38" stop-color="#354653"/><stop offset="1" stop-color="#101923"/></linearGradient>
+ <linearGradient id="mSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#637583"/><stop offset=".2" stop-color="#293946"/><stop offset=".62" stop-color="#111b25"/><stop offset="1" stop-color="#050b12"/></linearGradient>
+ <linearGradient id="mBlack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53616c"/><stop offset=".22" stop-color="#202c37"/><stop offset=".7" stop-color="#0b121a"/><stop offset="1" stop-color="#03070c"/></linearGradient>
+ <linearGradient id="mBarrel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8b6c1"/><stop offset=".18" stop-color="#536371"/><stop offset=".42" stop-color="#202d38"/><stop offset=".8" stop-color="#0b121a"/><stop offset="1" stop-color="#788894"/></linearGradient>
+ <linearGradient id="mGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8eff0" stop-opacity=".9"/><stop offset=".35" stop-color="#4a8795" stop-opacity=".7"/><stop offset="1" stop-color="#101d2b" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="mGlove" x1=".15" y1="0" x2=".75" y2="1"><stop stop-color="#f0dfca"/><stop offset=".18" stop-color="#cbb59e"/><stop offset=".48" stop-color="#927d6c"/><stop offset=".78" stop-color="#55483f"/><stop offset="1" stop-color="#29252a"/></linearGradient>
+ <linearGradient id="mGloveLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0dc"/><stop offset=".45" stop-color="#bda58e"/><stop offset="1" stop-color="#67594f"/></linearGradient>
+ <linearGradient id="mFabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#52687b"/><stop offset=".32" stop-color="#26394b"/><stop offset=".72" stop-color="#101c29"/><stop offset="1" stop-color="#060d15"/></linearGradient>
+ <linearGradient id="mAccent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5fff0"/><stop offset=".5" stop-color="#4bbcae"/><stop offset="1" stop-color="#176c70"/></linearGradient>
+ <filter id="mDrop" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="mMetal" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/><feSpecularLighting in="blur" surfaceScale="3" specularConstant=".7" specularExponent="22" lighting-color="#d9f0ff" result="shine"><fePointLight x="-120" y="-180" z="260"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="shineCut"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shineCut"/></feMerge></filter>
+ <filter id="mGrain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+ <pattern id="mGripTexture" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 1L9 1M0 5L9 5" stroke="#9aaab5" stroke-opacity=".22" stroke-width="1"/><path d="M2 0L2 9" stroke="#000" stroke-opacity=".2"/></pattern>
+ <pattern id="mFabricTexture" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#9bb0c1" stroke-opacity=".08" stroke-width=".7"/></pattern>
+</defs>
+<!-- soft contact shadow -->
+<ellipse cx="370" cy="514" rx="270" ry="25" fill="#000" opacity=".58" filter="url(#mDrop)"/>
+<!-- rear stock -->
+<g filter="url(#mMetal)">
+ <path d="M76 214L166 188 216 214 207 294 158 321 77 292 47 254Z" fill="url(#mBlack)" stroke="#9aaab5" stroke-width="3"/>
+ <path d="M65 225L150 204 181 222 174 280 143 300 83 279Z" fill="url(#mSide)" stroke="#536574" stroke-width="2"/>
+ <path d="M73 239L148 220 158 231 151 244 78 264Z" fill="#b7c5cf" opacity=".15"/>
+ <path d="M78 277L143 297 163 286" fill="none" stroke="#8294a2" stroke-width="2" opacity=".65"/>
+ <path d="M96 219L107 215 101 286 90 282Z" fill="#080e15"/><path d="M115 214L126 211 120 292 109 288Z" fill="#080e15"/>
+</g>
+<!-- barrel and muzzle assembly -->
+<g filter="url(#mMetal)">
+ <path d="M365 190L612 190 650 207 646 239 372 242 346 220Z" fill="url(#mBarrel)" stroke="#b1c0ca" stroke-width="3"/>
+ <path d="M382 198L617 198 626 207 385 211Z" fill="#d9e4eb" opacity=".28"/>
+ <path d="M388 222L635 222 633 235 385 235Z" fill="#050b12"/>
+ <path d="M615 188L674 194 692 211 686 239 645 243 632 226Z" fill="url(#mSide)" stroke="#b6c4ce" stroke-width="3"/>
+ <path d="M660 199L700 203 708 216 700 235 661 239 650 224Z" fill="#111b25" stroke="#7e909e" stroke-width="2"/>
+ <path d="M680 207L707 210 707 228 679 231Z" fill="#03070c" stroke="#9baab5" stroke-width="2"/>
+ <path d="M686 211L706 214M686 226L706 223" stroke="#d4e0e7" stroke-width="1.5" opacity=".7"/>
+ <path d="M405 193L412 241M418 193L425 241M431 193L438 241" stroke="#101923" stroke-width="4" opacity=".85"/>
+</g>
+<!-- handguard -->
+<g filter="url(#mMetal)">
+ <path d="M354 214L471 214 459 300 407 313 362 282Z" fill="url(#mBlack)" stroke="#9aaab5" stroke-width="3"/>
+ <path d="M371 224L454 224 445 283 410 295 375 273Z" fill="url(#mSide)" stroke="#526575" stroke-width="2"/>
+ <path d="M377 235L449 235M375 246L447 246M373 257L445 257M376 269L442 269M383 281L434 281" stroke="#9babb7" stroke-width="3" opacity=".58"/>
+ <path d="M384 230L440 230" stroke="#e0e8ed" stroke-width="1.5" opacity=".55"/>
+ <path d="M456 221L477 220 469 288 448 291Z" fill="#080f17" stroke="#738492" stroke-width="2"/>
+</g>
+<!-- receiver body -->
+<g filter="url(#mMetal)">
+ <path d="M158 174L372 164 419 196 411 272 373 311 195 304 144 265 133 218Z" fill="url(#mBody)" stroke="#c0cbd3" stroke-width="3.5"/>
+ <path d="M167 184L357 177 393 198 388 220 165 231 148 215Z" fill="url(#mTop)" opacity=".95"/>
+ <path d="M157 236L398 225 390 270 366 294 194 288 155 261Z" fill="url(#mSide)" stroke="#667987" stroke-width="2"/>
+ <path d="M184 245L352 239 345 271 201 279 175 262Z" fill="#0c151f" stroke="#8b9ba7" stroke-width="2"/>
+ <path d="M195 250L331 245 326 258 197 265Z" fill="#617482" opacity=".5"/>
+ <path d="M207 272L327 267" stroke="#c2d0d9" stroke-width="2" opacity=".5"/>
+ <path d="M171 191L185 190 184 217 169 218Z" fill="#101922" stroke="#83939f" stroke-width="1.5"/>
+ <path d="M202 184L208 184 207 224 201 225Z" fill="#0b121a"/>
+ <circle cx="365" cy="202" r="8" fill="#0b121a" stroke="#c0cbd3" stroke-width="2"/><circle cx="365" cy="202" r="3" fill="#a9b9c5"/>
+ <path d="M179 238L193 237M201 237L215 236M223 236L237 235" stroke="#dce5eb" stroke-width="2" opacity=".7"/>
+ <path d="M154 253L171 266 187 269" fill="none" stroke="#d1dce4" stroke-width="2" opacity=".45"/>
+</g>
+<!-- top rail and sight -->
+<g filter="url(#mMetal)">
+ <path d="M179 163L385 154 401 171 166 183Z" fill="#080f17" stroke="#9babb7" stroke-width="2"/>
+ <path d="M188 157L391 149 393 160 181 170Z" fill="url(#mTop)" stroke="#c1ccd4" stroke-width="1.5"/>
+ <path d="M199 151L207 145 215 151 223 144 231 150 239 143 247 149 255 142 263 148 271 141 279 147 287 140 295 146 303 139 311 145 319 138 327 144 335 137 343 143 351 136 359 142 367 135 375 141" fill="none" stroke="#8798a5" stroke-width="4"/>
+ <path d="M241 150L248 111 320 107 337 148Z" fill="url(#mBlack)" stroke="#b4c2cc" stroke-width="3"/>
+ <path d="M256 117L312 114 322 137 250 141Z" fill="url(#mGlass)" stroke="#d1e0e7" stroke-width="2"/>
+ <path d="M260 120L297 117 275 138 252 138Z" fill="#e1ffff" opacity=".26"/>
+ <path d="M249 109L260 97 310 94 322 107" fill="#17232e" stroke="#718492" stroke-width="2"/>
+ <path d="M269 96L275 86 296 85 303 96" fill="#263744" stroke="#9aabb7" stroke-width="2"/>
+ <path d="M277 105L298 104" stroke="#55d5c5" stroke-width="3" opacity=".9"/>
+</g>
+<!-- magazine and trigger assembly -->
+<path d="M220 292L326 285 345 319 328 426Q281 452 238 426L213 333Z" fill="url(#mBlack)" stroke="#a4b3be" stroke-width="3"/>
+<path d="M235 309L320 303 330 327 316 407 251 416 228 333Z" fill="url(#mSide)" stroke="#647785" stroke-width="2"/>
+<path d="M244 330L319 325 315 341 247 347Z" fill="#0a1119"/>
+<path d="M246 358L316 353M247 370L314 365M249 382L311 378M251 394L308 390" stroke="#7f909d" stroke-width="3" opacity=".7"/>
+<path d="M265 291L283 291 287 317 265 319Z" fill="#0a1118" stroke="#a6b5c0" stroke-width="2"/>
+<path d="M281 294Q305 298 304 319L294 333 283 327 289 315 278 309Z" fill="none" stroke="#aebbc4" stroke-width="4"/>
+<path d="M284 303L300 307" stroke="#e1e8ed" stroke-width="1.5"/>
+<!-- accent insignia -->
+<path d="M346 250L367 247 363 270 342 274Z" fill="#0a131c" stroke="#4bbcae" stroke-width="1.5"/>
+<path d="M349 255L359 253 356 265 346 267Z" fill="url(#mAccent)"/>
+<path d="M177 285L193 289 188 301 170 296Z" fill="#111b25" stroke="#778996" stroke-width="1.5"/>
+<!-- sleeves -->
+<g>
+ <path d="M25 560Q26 462 56 395L94 336 162 316 207 358 185 429 166 560Z" fill="url(#mFabric)" stroke="#6d8293" stroke-width="3"/>
+ <path d="M34 484Q67 413 110 372L151 354 176 377 129 428 97 560Z" fill="url(#mFabricTexture)" opacity=".65"/>
+ <path d="M48 454L92 407 117 416 79 469Z" fill="#637b8e" opacity=".3"/>
+ <path d="M505 560Q493 473 467 415L428 347 381 321 341 356 359 426 385 560Z" fill="url(#mFabric)" stroke="#6d8293" stroke-width="3"/>
+ <path d="M493 490L449 407 412 373 388 391 433 446 452 560Z" fill="url(#mFabricTexture)" opacity=".7"/>
+ <path d="M465 441L433 399 410 408 443 459Z" fill="#71879a" opacity=".25"/>
+ <path d="M61 414L104 365 155 346" fill="none" stroke="#91a6b7" stroke-width="3" opacity=".4"/>
+ <path d="M449 402L416 356 382 339" fill="none" stroke="#91a6b7" stroke-width="3" opacity=".4"/>
+</g>
+<!-- support hand, palm behind foregrip -->
+<g filter="url(#mMetal)">
+ <path d="M78 366Q76 339 103 321L145 299Q169 290 192 306L211 329 199 356 175 370 157 408Q139 431 111 414L78 393Z" fill="url(#mGlove)" stroke="#e8d7c4" stroke-width="3"/>
+ <path d="M102 337Q126 312 154 311L180 319 193 336 176 350 141 343 115 362Z" fill="url(#mGloveLight)" stroke="#766557" stroke-width="2"/>
+ <path d="M86 369Q109 349 137 359L157 378 146 399Q126 416 103 395Z" fill="#766456" stroke="#cdb9a4" stroke-width="2"/>
+ <path d="M116 354Q139 342 160 355L177 371 166 385 144 374 126 379Z" fill="url(#mGloveLight)" stroke="#6e5c50" stroke-width="2"/>
+ <path d="M142 318L157 333M160 316L174 333M119 382L139 394M130 369L151 383" fill="none" stroke="#f6e5d1" stroke-width="2" opacity=".72"/>
+ <path d="M99 347L116 334M110 359L128 346" stroke="#5a4d45" stroke-width="2" opacity=".6"/>
+ <path d="M101 397L125 409 145 402" fill="none" stroke="#3c3430" stroke-width="3" opacity=".65"/>
+</g>
+<!-- firing hand gripping pistol grip -->
+<g filter="url(#mMetal)">
+ <path d="M337 345Q344 317 374 307L416 309Q448 319 460 347L466 389 446 426Q423 447 395 427L364 401 335 383Z" fill="url(#mGlove)" stroke="#e8d7c4" stroke-width="3"/>
+ <path d="M357 333Q381 311 408 322L435 344 427 365 397 361 373 375 350 360Z" fill="url(#mGloveLight)" stroke="#78675a" stroke-width="2"/>
+ <path d="M348 372Q372 354 397 371L416 392 405 412 381 408 356 392Z" fill="#766457" stroke="#d6c2ad" stroke-width="2"/>
+ <path d="M382 323Q404 318 423 338L439 357 426 373 407 360 389 354Z" fill="url(#mGloveLight)" stroke="#6c5b4f" stroke-width="2"/>
+ <path d="M408 366Q430 365 444 385L441 404 422 410 405 391Z" fill="#9d8875" stroke="#e4d1bd" stroke-width="2"/>
+ <path d="M366 345L386 333M383 353L404 342M393 383L414 399M417 348L435 365" fill="none" stroke="#f5e4d1" stroke-width="2" opacity=".72"/>
+ <path d="M359 390L382 414 403 422" fill="none" stroke="#433a35" stroke-width="3" opacity=".7"/>
+</g>
+<!-- glove stitching, seams, tiny hardware -->
+<g fill="none" stroke-linecap="round">
+ <path d="M88 383Q111 420 145 414M108 324Q130 300 162 306M356 404Q389 445 430 428" stroke="#f5e5d4" stroke-width="1.5" stroke-dasharray="3 4" opacity=".8"/>
+ <path d="M54 468L82 441 99 448M473 465L451 435 432 442" stroke="#9eb1c0" stroke-width="2" opacity=".55"/>
+ <path d="M185 197L350 190M183 281L349 276M374 205L613 207" stroke="#f2f7fa" stroke-width="1.6" opacity=".32"/>
+</g>
+<!-- tiny fasteners -->
+<g fill="#c1ccd4" stroke="#263541" stroke-width="2">
+ <circle cx="178" cy="206" r="4"/><circle cx="378" cy="190" r="4"/><circle cx="386" cy="264" r="4"/><circle cx="445" cy="232" r="3"/><circle cx="168" cy="270" r="3"/>
+</g>
+<!-- subtle material grain -->
+<path d="M145 180L390 170 416 245 380 301 184 300 137 246Z" fill="#fff" opacity=".045" filter="url(#mGrain)"/>
 </svg></div><div class="flash" id="flash"></div>
   <div class="controls"><button class="control fire" id="fireBtn" aria-label="화면 효과"><span>발사 효과</span></button><button class="control zoom" id="zoomBtn" aria-label="줌"><span>줌</span></button><button class="control reload-btn" id="reloadBtn" aria-label="장전 애니메이션"><span>장전</span></button></div>
   <button class="exit" id="exitGame">나가기</button>
