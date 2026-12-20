@@ -7,7 +7,7 @@
 <title>CAMERA FPS</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1018;--panel:#151e2a;--line:#2a394b;--text:#f3f7fb;--muted:#9aabba;--accent:#75d6c1;--danger:#ff6d6d}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#1b2735;border-radius:13px;padding:12px 15px;font-weight:700}button:active{transform:scale(.97)}button.primary{background:var(--accent);color:#071411;border-color:transparent}button.ghost{background:transparent}.hidden{display:none!important}.screen{min-height:100dvh;padding:22px;display:flex;align-items:center;justify-content:center}.shell{width:min(100%,760px)}.brand{text-align:center;margin-bottom:24px}.brand-mark{font-size:42px}.brand h1{font-size:clamp(30px,7vw,48px);letter-spacing:.12em;margin:6px 0}.brand p,.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#182331,#111923);border:1px solid var(--line);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 18px 55px #0004}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions button{min-height:86px;font-size:16px}.actions small{display:block;color:var(--muted);font-weight:500;margin-top:5px}.field{display:flex;gap:9px;margin-top:10px}.field input{min-width:0;flex:1;background:#0c131c;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;text-transform:uppercase}.section-title{font-weight:800;margin:0 0 12px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0}.choices{display:flex;gap:7px;flex-wrap:wrap}.choices button{padding:9px 12px}.choices button.selected{border-color:var(--accent);color:var(--accent);background:#75d6c11a}.color-dot{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #ffffff55}.aim-preview-wrap{margin:14px 0 10px}.aim-preview-label{font-size:10px;letter-spacing:.16em;color:#9aabba;font-weight:800;margin-bottom:7px}.aim-preview-stage{height:116px;border:1px solid #ffffff24;border-radius:14px;background:radial-gradient(ellipse at center,#283746 0%,#111a25 65%,#0a1119 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.aim-preview-stage:before,.aim-preview-stage:after{content:"";position:absolute;background:#ffffff0c}.aim-preview-stage:before{width:1px;height:100%}.aim-preview-stage:after{height:1px;width:100%}.aim-preview{width:40px;height:40px;z-index:1}.aim-preview-stage span{position:absolute;bottom:7px;right:9px;font-size:9px;color:#ffffff65;letter-spacing:.08em}.hint{font-size:12px;line-height:1.55;color:var(--muted)}.lobby-code{font-size:30px;letter-spacing:.22em;font-weight:900;text-align:center;padding:16px;background:#0b121b;border-radius:14px}.player-list{display:grid;gap:8px}.player{display:flex;justify-content:space-between;padding:11px 13px;border-radius:11px;background:#0d151f}.tag{font-size:11px;color:var(--accent);border:1px solid #75d6c155;padding:3px 7px;border-radius:99px}.game{position:fixed;inset:0;background:#05080c;overflow:hidden}.camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camera-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0005,transparent 25%,transparent 70%,#0005);pointer-events:none}.hud-top{position:absolute;left:16px;right:16px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.health{background:#07101acc;border:1px solid #ffffff35;backdrop-filter:blur(8px);border-radius:12px;padding:9px 12px;margin-left:auto;width:132px}.health strong{font-size:18px}.health small{display:block;color:#c4d0db;font-size:10px;letter-spacing:.08em}.health-line{height:6px;background:#ffffff30;border-radius:9px;margin-top:7px;overflow:hidden}.health-line i{display:block;height:100%;width:100%;background:#52d39a}.ammo-panel{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:104px;color:#fff;text-align:right;text-shadow:0 2px 8px #000;pointer-events:none}.ammo-heading{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.9}.ammo-heading span{display:block;font-size:8px;letter-spacing:.22em;opacity:.65;margin-top:2px}.ammo-main{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;margin-top:3px}.ammo-main strong{font-size:36px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.ammo-main i{height:24px;width:1px;background:#ffffffa8;transform:skew(-15deg)}.ammo-main span{font-size:17px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}.ammo-bars{display:flex;justify-content:flex-end;gap:3px;margin-top:8px;height:14px}.ammo-bars b{display:block;width:3px;height:100%;background:#fff;opacity:.9;transform:skew(-12deg)}.ammo-bars b:nth-child(4n){height:65%;opacity:.6}.ammo-caption{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.1em;opacity:.78;margin-top:4px}.crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;pointer-events:none;z-index:3}.game.scoped .crosshair{opacity:0}.crosshair svg{width:100%;height:100%;overflow:visible}.weapon{position:absolute;left:50%;bottom:-10%;transform:translateX(-50%);width:min(94vw,1020px);height:84%;pointer-events:none;filter:drop-shadow(0 22px 24px #000c) contrast(1.12) saturate(1.12);transition:transform .12s}.weapon canvas{display:block;width:100%;height:100%;overflow:visible}.weapon{transform-origin:50% 100%;animation:weaponIdle 3.8s ease-in-out infinite}.weapon.recoil{animation:weaponKick .13s ease-out}.weapon.reload{animation:reload .9s cubic-bezier(.2,.7,.25,1)}.weapon.equip{animation:equip .55s cubic-bezier(.2,.8,.2,1)}.weapon.zoomed{transform:translateX(-50%) scale(1.08) translateY(5%)}@keyframes weaponIdle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.25deg}}@keyframes weaponKick{0%{transform:translateX(-50%) translateY(0) rotate(0)}35%{transform:translateX(-50%) translateY(13px) rotate(-2.3deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes reload{0%{transform:translateX(-50%) translateY(0) rotate(0)}18%{transform:translateX(-50%) translateY(12px) rotate(5deg)}48%{transform:translateX(-50%) translateY(24px) rotate(9deg)}72%{transform:translateX(-50%) translateY(5px) rotate(-2deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes equip{0%{transform:translateX(-50%) translateY(55%) rotate(8deg);opacity:.2}100%{transform:translateX(-50%) translateY(0) rotate(0);opacity:1}}.scope-overlay{position:absolute;inset:0;z-index:4;pointer-events:none;display:grid;place-items:center}.scope-overlay.hidden{display:none!important}.scope-vignette{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0 min(32vw,30vh),#020407 min(34vw,32vh),#020407 100%);opacity:.96}.scope-rim{position:absolute;width:min(68vw,66vh);height:min(68vw,66vh);border:12px solid #111820;border-radius:50%;box-shadow:0 0 0 2px #a9bac0aa,0 0 0 7px #05080c,0 0 30px 12px #000;background:transparent}.scope-glass{position:absolute;width:min(65vw,63vh);height:min(65vw,63vh);border-radius:50%;border:1px solid #d8edf044;background:radial-gradient(circle at 48% 42%,#b9e2e40a 0 45%,#7c9caa12 72%,#0005 100%);box-shadow:inset 0 0 26px #0008}.scope-reticle{position:absolute;width:min(62vw,60vh);height:min(62vw,60vh);border-radius:50%;overflow:hidden}.scope-reticle:before,.scope-reticle:after{content:"";position:absolute;background:#e8f5e8d9;box-shadow:0 0 3px #000}.scope-reticle:before{width:1px;height:100%;left:50%;top:0}.scope-reticle:after{height:1px;width:100%;top:50%;left:0}.scope-reticle i{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ff625b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 5px #000}.scope-reticle b{position:absolute;left:50%;top:50%;width:2px;height:2px;background:#ff625b;transform:translate(-50%,-50%)}.scope-reticle em{position:absolute;left:50%;top:50%;width:30%;height:30%;border:1px solid #ffffff45;border-radius:50%;transform:translate(-50%,-50%)}.scope-mark{position:absolute;color:#dce8e8;font:800 10px/1 system-ui;letter-spacing:.18em;text-shadow:0 1px 4px #000}.scope-mark.top{top:calc(50% - min(34vw,33vh) + 25px)}.scope-mark.bottom{top:calc(50% + min(34vw,33vh) - 28px);font-size:8px;opacity:.7}@media(max-width:520px){.scope-rim{border-width:9px}.scope-mark{font-size:9px}}.controls{position:absolute;inset:auto 16px max(16px,env(safe-area-inset-bottom));height:145px;pointer-events:none}.control{touch-action:none;user-select:none;-webkit-user-select:none;position:absolute;width:66px;height:66px;border:2px solid #ffffffc9;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;pointer-events:auto;backdrop-filter:blur(1px)}.control:after{content:"";width:12px;height:12px;border:2px solid white;border-radius:50%;opacity:.9}.control span{position:absolute;top:calc(100% + 5px);font-size:10px;text-shadow:0 1px 5px #000;white-space:nowrap}.fire{left:0;bottom:0;width:74px;height:74px;border-color:#ffb2a8}.fire:after{border-color:#ffb2a8}.zoom{left:84px;bottom:82px;width:54px;height:54px}.reload-btn{right:0;bottom:0}.zoom:after{width:10px;height:10px}.flash{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;opacity:0;transform:translate(-50%,-50%);pointer-events:none}.flash.show{animation:flash .16s ease}@keyframes flash{0%{opacity:.8;box-shadow:0 0 35px 18px #ffd27a}100%{opacity:0;box-shadow:0 0 0 0 #ffd27a}}.game-note{position:absolute;left:50%;top:calc(50% + 32px);transform:translateX(-50%);font-size:10px;color:#ffffffa8;text-shadow:0 1px 4px black;white-space:nowrap}.exit{position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));pointer-events:auto;background:#07101acc;padding:9px 12px}.rotate{position:fixed;inset:0;background:#080d14;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}.rotate .phone{font-size:54px;animation:tilt 1.5s infinite alternate}@keyframes tilt{to{transform:rotate(90deg)}}@media(orientation:portrait) and (max-width:900px){body.game-active .rotate{display:flex}}@media(max-width:520px){.weapon{width:116vw;height:64%;bottom:-8%}.screen{padding:16px}.card{padding:16px}.actions{grid-template-columns:1fr}.actions button{min-height:66px}.weapon{width:116vw;height:64%;bottom:-8%}.ammo-panel{right:12px;width:88px}.ammo-main strong{font-size:31px}.controls{height:125px}.control{width:58px;height:58px}.fire{width:68px;height:68px}.zoom{left:76px;bottom:76px;width:48px;height:48px}.ammo{min-width:96px}.health{width:116px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:#1b2735;border-radius:13px;padding:12px 15px;font-weight:700}button:active{transform:scale(.97)}button.primary{background:var(--accent);color:#071411;border-color:transparent}button.ghost{background:transparent}.hidden{display:none!important}.screen{min-height:100dvh;padding:22px;display:flex;align-items:center;justify-content:center}.shell{width:min(100%,760px)}.brand{text-align:center;margin-bottom:24px}.brand-mark{font-size:42px}.brand h1{font-size:clamp(30px,7vw,48px);letter-spacing:.12em;margin:6px 0}.brand p,.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#182331,#111923);border:1px solid var(--line);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 18px 55px #0004}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions button{min-height:86px;font-size:16px}.actions small{display:block;color:var(--muted);font-weight:500;margin-top:5px}.field{display:flex;gap:9px;margin-top:10px}.field input{min-width:0;flex:1;background:#0c131c;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;text-transform:uppercase}.section-title{font-weight:800;margin:0 0 12px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0}.choices{display:flex;gap:7px;flex-wrap:wrap}.choices button{padding:9px 12px}.choices button.selected{border-color:var(--accent);color:var(--accent);background:#75d6c11a}.color-dot{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid #ffffff55}.aim-preview-wrap{margin:14px 0 10px}.aim-preview-label{font-size:10px;letter-spacing:.16em;color:#9aabba;font-weight:800;margin-bottom:7px}.aim-preview-stage{height:116px;border:1px solid #ffffff24;border-radius:14px;background:radial-gradient(ellipse at center,#283746 0%,#111a25 65%,#0a1119 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.aim-preview-stage:before,.aim-preview-stage:after{content:"";position:absolute;background:#ffffff0c}.aim-preview-stage:before{width:1px;height:100%}.aim-preview-stage:after{height:1px;width:100%}.aim-preview{width:40px;height:40px;z-index:1}.aim-preview-stage span{position:absolute;bottom:7px;right:9px;font-size:9px;color:#ffffff65;letter-spacing:.08em}.hint{font-size:12px;line-height:1.55;color:var(--muted)}.lobby-code{font-size:30px;letter-spacing:.22em;font-weight:900;text-align:center;padding:16px;background:#0b121b;border-radius:14px}.player-list{display:grid;gap:8px}.player{display:flex;justify-content:space-between;padding:11px 13px;border-radius:11px;background:#0d151f}.tag{font-size:11px;color:var(--accent);border:1px solid #75d6c155;padding:3px 7px;border-radius:99px}.game{position:fixed;inset:0;background:#05080c;overflow:hidden}.camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camera-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0005,transparent 25%,transparent 70%,#0005);pointer-events:none}.hud-top{position:absolute;left:16px;right:16px;top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.health{background:#07101acc;border:1px solid #ffffff35;backdrop-filter:blur(8px);border-radius:12px;padding:9px 12px;margin-left:auto;width:132px}.health strong{font-size:18px}.health small{display:block;color:#c4d0db;font-size:10px;letter-spacing:.08em}.health-line{height:6px;background:#ffffff30;border-radius:9px;margin-top:7px;overflow:hidden}.health-line i{display:block;height:100%;width:100%;background:#52d39a}.ammo-panel{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:104px;color:#fff;text-align:right;text-shadow:0 2px 8px #000;pointer-events:none}.ammo-heading{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.9}.ammo-heading span{display:block;font-size:8px;letter-spacing:.22em;opacity:.65;margin-top:2px}.ammo-main{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;margin-top:3px}.ammo-main strong{font-size:36px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.ammo-main i{height:24px;width:1px;background:#ffffffa8;transform:skew(-15deg)}.ammo-main span{font-size:17px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}.ammo-bars{display:flex;justify-content:flex-end;gap:3px;margin-top:8px;height:14px}.ammo-bars b{display:block;width:3px;height:100%;background:#fff;opacity:.9;transform:skew(-12deg)}.ammo-bars b:nth-child(4n){height:65%;opacity:.6}.ammo-caption{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.1em;opacity:.78;margin-top:4px}.crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;pointer-events:none;z-index:3}.game.scoped .crosshair{opacity:0}.crosshair svg{width:100%;height:100%;overflow:visible}.weapon{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);width:min(116vw,1320px);height:100%;pointer-events:none;filter:drop-shadow(0 22px 24px #000c) contrast(1.12) saturate(1.12);transition:transform .12s}.weapon canvas{display:block;width:100%;height:100%;overflow:visible}.weapon{transform-origin:50% 100%;animation:weaponIdle 3.8s ease-in-out infinite}.weapon.recoil{animation:weaponKick .13s ease-out}.weapon.reload{animation:reload .9s cubic-bezier(.2,.7,.25,1)}.weapon.equip{animation:equip .55s cubic-bezier(.2,.8,.2,1)}.weapon.zoomed{transform:translateX(-50%) scale(1.08) translateY(5%)}@keyframes weaponIdle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:.25deg}}@keyframes weaponKick{0%{transform:translateX(-50%) translateY(0) rotate(0)}35%{transform:translateX(-50%) translateY(13px) rotate(-2.3deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes reload{0%{transform:translateX(-50%) translateY(0) rotate(0)}18%{transform:translateX(-50%) translateY(12px) rotate(5deg)}48%{transform:translateX(-50%) translateY(24px) rotate(9deg)}72%{transform:translateX(-50%) translateY(5px) rotate(-2deg)}100%{transform:translateX(-50%) translateY(0) rotate(0)}}@keyframes equip{0%{transform:translateX(-50%) translateY(55%) rotate(8deg);opacity:.2}100%{transform:translateX(-50%) translateY(0) rotate(0);opacity:1}}.scope-overlay{position:absolute;inset:0;z-index:4;pointer-events:none;display:grid;place-items:center}.scope-overlay.hidden{display:none!important}.scope-vignette{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0 min(32vw,30vh),#020407 min(34vw,32vh),#020407 100%);opacity:.96}.scope-rim{position:absolute;width:min(68vw,66vh);height:min(68vw,66vh);border:12px solid #111820;border-radius:50%;box-shadow:0 0 0 2px #a9bac0aa,0 0 0 7px #05080c,0 0 30px 12px #000;background:transparent}.scope-glass{position:absolute;width:min(65vw,63vh);height:min(65vw,63vh);border-radius:50%;border:1px solid #d8edf044;background:radial-gradient(circle at 48% 42%,#b9e2e40a 0 45%,#7c9caa12 72%,#0005 100%);box-shadow:inset 0 0 26px #0008}.scope-reticle{position:absolute;width:min(62vw,60vh);height:min(62vw,60vh);border-radius:50%;overflow:hidden}.scope-reticle:before,.scope-reticle:after{content:"";position:absolute;background:#e8f5e8d9;box-shadow:0 0 3px #000}.scope-reticle:before{width:1px;height:100%;left:50%;top:0}.scope-reticle:after{height:1px;width:100%;top:50%;left:0}.scope-reticle i{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid #ff625b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 5px #000}.scope-reticle b{position:absolute;left:50%;top:50%;width:2px;height:2px;background:#ff625b;transform:translate(-50%,-50%)}.scope-reticle em{position:absolute;left:50%;top:50%;width:30%;height:30%;border:1px solid #ffffff45;border-radius:50%;transform:translate(-50%,-50%)}.scope-mark{position:absolute;color:#dce8e8;font:800 10px/1 system-ui;letter-spacing:.18em;text-shadow:0 1px 4px #000}.scope-mark.top{top:calc(50% - min(34vw,33vh) + 25px)}.scope-mark.bottom{top:calc(50% + min(34vw,33vh) - 28px);font-size:8px;opacity:.7}@media(max-width:520px){.scope-rim{border-width:9px}.scope-mark{font-size:9px}}.controls{position:absolute;inset:auto 16px max(16px,env(safe-area-inset-bottom));height:145px;pointer-events:none}.control{touch-action:none;user-select:none;-webkit-user-select:none;position:absolute;width:66px;height:66px;border:2px solid #ffffffc9;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;pointer-events:auto;backdrop-filter:blur(1px)}.control:after{content:"";width:12px;height:12px;border:2px solid white;border-radius:50%;opacity:.9}.control span{position:absolute;top:calc(100% + 5px);font-size:10px;text-shadow:0 1px 5px #000;white-space:nowrap}.fire{left:0;bottom:0;width:74px;height:74px;border-color:#ffb2a8}.fire:after{border-color:#ffb2a8}.zoom{left:84px;bottom:82px;width:54px;height:54px}.reload-btn{right:0;bottom:0}.zoom:after{width:10px;height:10px}.flash{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;opacity:0;transform:translate(-50%,-50%);pointer-events:none}.flash.show{animation:flash .16s ease}@keyframes flash{0%{opacity:.8;box-shadow:0 0 35px 18px #ffd27a}100%{opacity:0;box-shadow:0 0 0 0 #ffd27a}}.game-note{position:absolute;left:50%;top:calc(50% + 32px);transform:translateX(-50%);font-size:10px;color:#ffffffa8;text-shadow:0 1px 4px black;white-space:nowrap}.exit{position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));pointer-events:auto;background:#07101acc;padding:9px 12px}.rotate{position:fixed;inset:0;background:#080d14;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}.rotate .phone{font-size:54px;animation:tilt 1.5s infinite alternate}@keyframes tilt{to{transform:rotate(90deg)}}@media(orientation:portrait) and (max-width:900px){body.game-active .rotate{display:flex}}@media(max-width:520px){.weapon{width:145vw;height:82%;bottom:-13%}.screen{padding:16px}.card{padding:16px}.actions{grid-template-columns:1fr}.actions button{min-height:66px}.weapon{width:145vw;height:82%;bottom:-13%}.ammo-panel{right:12px;width:88px}.ammo-main strong{font-size:31px}.controls{height:125px}.control{width:58px;height:58px}.fire{width:68px;height:68px}.zoom{left:76px;bottom:76px;width:48px;height:48px}.ammo{min-width:96px}.health{width:116px}}
 </style>
 </head>
 <body>
@@ -67,7 +67,7 @@ updateAmmo();drawAim();
  const canvas=document.getElementById('weapon3d');
  if(!canvas||!window.THREE)return;
  const T=window.THREE, scene=new T.Scene();
- const camera=new T.PerspectiveCamera(31,1,.1,100);
+ const camera=new T.PerspectiveCamera(27,1,.1,100);
  camera.position.set(-.72,.10,8.8);
  camera.lookAt(-.12,-.02,-1.25);
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
@@ -86,101 +86,94 @@ updateAmmo();drawAim();
  function cyl(p,r1,r2,len,m,x,y,z,axis='z',segments=32){const o=new T.Mesh(new T.CylinderGeometry(r1,r2,len,segments),m);o.position.set(x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;else if(axis==='x')o.rotation.z=Math.PI/2;p.add(o);return o;}
  function ball(p,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o;}
  function ring(p,r,t,m,x,y,z,axis='z'){const o=new T.Mesh(new T.TorusGeometry(r,t,12,40),m);o.position.set(x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;else if(axis==='x')o.rotation.y=Math.PI/2;p.add(o);return o;}
- // Main receiver: a recognizable modern carbine silhouette, presented from the rear-left.
- box(gun,.70,.39,.92,receiver,0,.02,.02);
- box(gun,.72,.075,.82,receiverEdge,0,.245,-.02);
- box(gun,.66,.12,.78,black,0,-.22,.02);
- // Upper receiver facets and left-side controls/details.
- box(gun,.68,.16,.72,receiver,0,.17,-.10);
- box(gun,.025,.12,.39,steel,-.354,.08,-.13);
- box(gun,.13,.045,.34,darkSteel,-.39,.08,-.14);
- cyl(gun,.055,.055,.035,steel,-.365,.015,.23,'x');
- cyl(gun,.045,.045,.028,steel,-.368,.015,.08,'x');
- box(gun,.20,.10,.22,black,-.37,.19,-.28);
- box(gun,.13,.055,.16,steel,-.39,.19,-.28);
- // Charging handle and rear receiver end.
- box(gun,.25,.12,.18,black,0,.30,.40);
- box(gun,.34,.08,.20,steel,0,.35,.39);
- // Long free-float handguard, octagonal-looking layered shell.
- box(gun,.58,.38,1.46,polymer,0,.005,-1.13);
- box(gun,.62,.055,1.42,receiverEdge,0,.225,-1.13);
- box(gun,.62,.055,1.42,black,0,-.215,-1.13);
- box(gun,.055,.31,1.39,receiverEdge,-.30,.005,-1.13);
- box(gun,.055,.31,1.39,black,.30,.005,-1.13);
- // M-LOK-like recessed slots and machined rail segments along both sides.
- for(let i=0;i<8;i++){
-  const z=-.57-i*.16;
-  box(gun,.018,.09,.085,black,-.334,.01,z);
-  box(gun,.018,.09,.085,black,.334,.01,z);
-  box(gun,.07,.025,.035,steel,-.342,.01,z);
-  box(gun,.07,.025,.035,steel,.342,.01,z);
+ // K2-style service rifle game prop: distinctive receiver, handguard, carry handle,
+ // folding stock, curved magazine and iron sights. Visual approximation only.
+ // Receiver and upper cover.
+ box(gun,.72,.43,1.02,receiver,0,.02,.02);
+ box(gun,.75,.075,.92,receiverEdge,0,.245,-.02);
+ box(gun,.68,.12,.83,black,0,-.22,.02);
+ box(gun,.70,.18,.82,receiver,0,.16,-.08);
+ // Left-side ejection-port / selector details and receiver pins.
+ box(gun,.025,.13,.34,black,-.371,.09,-.12);
+ box(gun,.025,.075,.24,steel,-.389,.09,-.12);
+ box(gun,.13,.045,.29,darkSteel,-.397,.08,-.13);
+ cyl(gun,.052,.052,.035,steel,-.385,.015,.28,'x');
+ cyl(gun,.043,.043,.03,steel,-.386,.015,.09,'x');
+ box(gun,.16,.09,.17,black,-.39,.19,-.30);
+ box(gun,.09,.045,.12,steel,-.405,.19,-.30);
+ // K2-style long, gently tapered-looking polymer handguard with cooling vents.
+ box(gun,.61,.39,1.52,polymer,0,.005,-1.18);
+ box(gun,.64,.055,1.48,receiverEdge,0,.225,-1.18);
+ box(gun,.64,.055,1.48,black,0,-.215,-1.18);
+ box(gun,.055,.31,1.43,receiverEdge,-.31,.005,-1.18);
+ box(gun,.055,.31,1.43,black,.31,.005,-1.18);
+ for(let i=0;i<7;i++){
+   const z=-.62-i*.17;
+   box(gun,.018,.105,.095,black,-.342,.01,z);
+   box(gun,.018,.105,.095,black,.342,.01,z);
+   box(gun,.025,.035,.07,steel,-.354,.01,z);
+   box(gun,.025,.035,.07,steel,.354,.01,z);
  }
- // Top Picatinny rail with repeated cross slots.
- box(gun,.20,.09,1.68,black,0,.285,-.93);
- for(let i=0;i<19;i++)box(gun,.24,.035,.045,steel,0,.342,-.18-i*.084);
- // Barrel, gas block, front sight and a ported muzzle device.
- cyl(gun,.105,.105,2.12,darkSteel,0,.025,-2.72);
- cyl(gun,.16,.16,.23,black,0,.025,-1.92);
- box(gun,.25,.20,.23,receiverEdge,0,.05,-1.94);
- cyl(gun,.13,.13,.22,black,0,.025,-3.78);
- cyl(gun,.115,.115,.10,steel,0,.025,-3.94);
- ring(gun,.12,.025,steel,0,.025,-3.84);
- for(let i=0;i<6;i++){const a=i*Math.PI/3;const p=box(gun,.035,.07,.07,black,Math.cos(a)*.12,.025+Math.sin(a)*.12,-3.79);p.rotation.z=a;}
- // Front post and protective ears.
- box(gun,.08,.28,.10,black,0,.20,-3.35);
- ring(gun,.16,.025,steel,0,.30,-3.35,'x');
- box(gun,.30,.045,.14,black,0,.34,-3.35);
- // Low-profile variable optic with clear front/rear glass, turrets and mounting feet.
- box(gun,.34,.09,.52,black,0,.40,-.52);
- cyl(gun,.18,.18,.62,black,0,.57,-.52);
- ring(gun,.175,.035,steel,0,.57,-.86);
- ring(gun,.175,.035,steel,0,.57,-.18);
- cyl(gun,.14,.14,.018,lens,0,.57,-.875);
- cyl(gun,.14,.14,.018,glass,0,.57,-.165);
- cyl(gun,.09,.09,.17,black,0,.76,-.52,'y');
- cyl(gun,.075,.075,.035,steel,0,.86,-.52,'y');
- cyl(gun,.075,.075,.035,steel,0,.38,-.52,'y');
- box(gun,.39,.045,.50,receiverEdge,0,.90,-.52);
- // Rear stock: buffer tube, adjustable cheek rest and rubber butt pad.
- cyl(gun,.15,.15,.82,darkSteel,0,.015,.82);
- box(gun,.43,.12,.54,black,0,.20,1.14);
- box(gun,.39,.10,.60,polymer,0,-.02,1.19);
- box(gun,.47,.46,.18,rubber,0,-.06,1.50);
- box(gun,.48,.055,.16,steel,0,-.31,1.48);
- box(gun,.28,.12,.24,receiverEdge,0,.31,1.10);
- // Angled pistol grip with molded finger grooves.
- const grip=box(gun,.30,.62,.40,polymer,.02,-.48,.39);grip.rotation.x=-.22;grip.rotation.z=-.13;
- for(let i=0;i<4;i++)box(gun,.31,.035,.055,rubber,.02,-.34-i*.105,.60);
- // Curved magazine silhouette and base plate.
- const mag=box(gun,.34,.83,.48,black,0,-.68,-.03);mag.rotation.x=-.10;mag.rotation.z=-.035;
- box(gun,.37,.09,.52,rubber,0,-1.12,-.07);
- box(gun,.27,.025,.39,steel,0,-1.17,-.07);
- // Trigger guard, trigger and selector.
+ // Gas tube and long barrel, kept visually aligned with the center reticle.
+ cyl(gun,.105,.105,2.18,darkSteel,0,.025,-2.75);
+ cyl(gun,.16,.16,.24,black,0,.025,-1.96);
+ box(gun,.25,.20,.24,receiverEdge,0,.05,-1.98);
+ cyl(gun,.13,.13,.22,black,0,.025,-3.88);
+ cyl(gun,.115,.115,.10,steel,0,.025,-4.02);
+ ring(gun,.12,.025,steel,0,.025,-3.94);
+ // K2 front sight block and protective ears.
+ box(gun,.09,.30,.12,black,0,.20,-3.40);
+ box(gun,.055,.22,.07,steel,0,.36,-3.40);
+ box(gun,.34,.045,.15,black,0,.48,-3.40);
+ ring(gun,.17,.025,steel,0,.37,-3.40,'x');
+ // Integrated carry-handle / rear iron-sight profile, characteristic top line.
+ box(gun,.25,.12,.72,black,0,.36,.08);
+ box(gun,.34,.055,.62,receiverEdge,0,.45,.04);
+ box(gun,.18,.12,.30,black,0,.54,.02);
+ box(gun,.12,.045,.20,steel,0,.61,.02);
+ box(gun,.08,.12,.10,black,0,.65,-.18);
+ // Rear aperture sight and front sight notch details.
+ ring(gun,.105,.025,steel,0,.59,.31,'x');
+ box(gun,.035,.14,.06,black,0,.59,.31);
+ // Folding stock: open side struts and polymer shoulder pad.
+ box(gun,.28,.13,.50,black,0,.12,.72);
+ cyl(gun,.085,.085,.74,darkSteel,0,.08,1.03);
+ box(gun,.12,.11,.72,receiverEdge,-.17,.12,1.08);
+ box(gun,.12,.11,.72,receiverEdge,.17,.12,1.08);
+ box(gun,.40,.15,.20,polymer,0,.12,1.42);
+ box(gun,.44,.40,.16,rubber,0,-.02,1.53);
+ box(gun,.45,.055,.15,steel,0,-.25,1.52);
+ box(gun,.28,.10,.25,black,0,.30,1.10);
+ // Pistol grip and curved magazine silhouette.
+ const grip=box(gun,.29,.61,.39,polymer,.02,-.48,.39);grip.rotation.x=-.22;grip.rotation.z=-.13;
+ for(let i=0;i<4;i++)box(gun,.30,.035,.055,rubber,.02,-.34-i*.105,.60);
+ const mag=box(gun,.34,.84,.48,black,0,-.69,-.04);mag.rotation.x=-.12;mag.rotation.z=-.035;
+ box(gun,.37,.09,.52,rubber,0,-1.13,-.08);
+ box(gun,.27,.025,.39,steel,0,-1.18,-.08);
+ // Trigger guard and selector lever.
  ring(gun,.17,.025,steel,0,-.30,.43,'x');
  box(gun,.035,.18,.04,steel,-.03,-.34,.43);
- cyl(gun,.055,.055,.06,steel,-.37,-.05,.23,'x');
- box(gun,.16,.05,.12,bronze,-.39,-.11,.23);
- // Handguard front grip and accessory rail detail.
+ box(gun,.16,.05,.12,bronze,-.40,-.11,.23);
+ // Handguard lower accessory lug and compact vertical grip.
  box(gun,.23,.08,.20,black,-.02,-.28,-1.42);
  box(gun,.18,.34,.17,rubber,-.02,-.46,-1.42);
- ring(gun,.10,.018,steel,-.02,-.60,-1.42,'x');
- // Arms and hands, with separate glove panels, knuckles and finger shapes.
+ // Forearms and gloved hands, arranged around the rifle.
  const leftArm=new T.Group();gun.add(leftArm);
  const ls=ball(leftArm,-.55,-1.12,-.72,.43,.76,.52,fabric);ls.rotation.z=-.22;
  ball(leftArm,-.39,-.54,-1.34,.31,.25,.40,glove);
  for(let i=0;i<4;i++){
-  const x=-.58+i*.12;
-  const f=ball(leftArm,x,-.40,-1.57,.075,.105,.31,glovePad);f.rotation.x=-.13;
-  ball(leftArm,x,-.39,-1.80,.07,.08,.12,glove);
-  ball(leftArm,x,-.31,-1.54,.052,.055,.09,seam);
+   const x=-.58+i*.12;
+   const f=ball(leftArm,x,-.40,-1.57,.075,.105,.31,glovePad);f.rotation.x=-.13;
+   ball(leftArm,x,-.39,-1.80,.07,.08,.12,glove);
+   ball(leftArm,x,-.31,-1.54,.052,.055,.09,seam);
  }
  const lthumb=ball(leftArm,-.12,-.57,-1.46,.12,.11,.30,glove);lthumb.rotation.y=-.25;
  const rightArm=new T.Group();gun.add(rightArm);
  const rs=ball(rightArm,.62,-1.12,.62,.45,.78,.52,fabric);rs.rotation.z=.2;
  ball(rightArm,.37,-.53,.47,.32,.27,.38,glove);
  for(let i=0;i<4;i++){
-  const f=ball(rightArm,.43+i*.085,-.65,.26,.075,.13,.29,glovePad);f.rotation.x=-.14;
-  ball(rightArm,.44+i*.085,-.70,.08,.065,.08,.12,glove);
+   const f=ball(rightArm,.43+i*.085,-.65,.26,.075,.13,.29,glovePad);f.rotation.x=-.14;
+   ball(rightArm,.44+i*.085,-.70,.08,.065,.08,.12,glove);
  }
  const rthumb=ball(rightArm,.12,-.43,.17,.13,.12,.34,glove);rthumb.rotation.z=-.55;
  // Rear-left three-quarter framing. Barrel's horizontal projection is centered on the reticle.
@@ -190,9 +183,9 @@ updateAmmo();drawAim();
  function resize(){const w=canvas.clientWidth||700,h=canvas.clientHeight||560;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas.parentElement);
  window.addEventListener('resize',resize);resize();
- function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();if(!gun.userData.kick)gun.position.y=-1.34+Math.sin(t*1.65)*.014;renderer.render(scene,camera);}
+ function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();if(!gun.userData.kick)gun.position.y=-1.28+Math.sin(t*1.65)*.014;renderer.render(scene,camera);}
  render();
- window.cameraFPSWeaponKick=()=>{gun.position.z=.12;gun.rotation.x=-.13;setTimeout(()=>{gun.position.z=-.10;gun.rotation.x=-.075;},85);};
- window.cameraFPSWeaponReload=()=>{gun.rotation.x=.14;gun.position.y=-1.57;setTimeout(()=>{gun.rotation.x=-.075;gun.position.y=-1.34;},720);};
+ window.cameraFPSWeaponKick=()=>{gun.userData.kick=true;gun.position.z=.12;gun.rotation.x=-.13;gun.rotation.y=0;setTimeout(()=>{gun.position.z=-.10;gun.rotation.x=-.075;gun.rotation.y=idleYaw;gun.userData.kick=false;},125);};
+ window.cameraFPSWeaponReload=()=>{gun.rotation.x=.14;gun.position.y=-1.51;setTimeout(()=>{gun.rotation.x=-.075;gun.position.y=-1.28;},720);};
 })();
 </script></body></html>
