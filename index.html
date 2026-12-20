@@ -110,7 +110,7 @@ $('fireBtn').addEventListener('pointercancel',stopFiring);
 $('fireBtn').addEventListener('lostpointercapture',stopFiring);
 window.addEventListener('pointerup',stopFiring);
 window.addEventListener('blur',stopFiring);
-$('reloadBtn').onclick=()=>{if(reloading||reserve<=0||ammo===30)return;stopFiring();reloading=true;const need=30-ammo,take=Math.min(need,reserve);reserve-=take;updateAmmo();playFx('reload');if(window.cameraFPSWeaponReload)window.cameraFPSWeaponReload();const w=$('weapon');w.classList.remove('reload');void w.offsetWidth;w.classList.add('reload');setTimeout(()=>{ammo+=take;updateAmmo();reloading=false;w.classList.remove('reload');},900);};
+$('reloadBtn').onclick=()=>{if(reloading||reserve<=0||ammo===30)return;stopFiring();reloading=true;const need=30-ammo,take=Math.min(need,reserve);reserve-=take;updateAmmo();playFx('reload');if(window.cameraFPSWeaponReload)window.cameraFPSWeaponReload();const w=$('weapon');w.classList.remove('reload');void w.offsetWidth;w.classList.add('reload');setTimeout(()=>{ammo+=take;updateAmmo();reloading=false;w.classList.remove('reload');},1350);};
 $('zoomBtn').onclick=()=>{zoomed=!zoomed;$('weapon').classList.toggle('zoomed',zoomed);$('camera').style.transform=zoomed?'scale(1.65)':'scale(1)';$('scopeOverlay').classList.toggle('active',zoomed);$('game').classList.toggle('scoped',zoomed);if(window.cameraFPSWeaponZoom)window.cameraFPSWeaponZoom(zoomed);};
 $('exitGame').onclick=()=>{stopFiring();reloading=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}zoomed=false;$('camera').style.transform='';$('weapon').classList.remove('zoomed');$('scopeOverlay').classList.remove('active');$('game').classList.remove('scoped');if(window.cameraFPSWeaponZoom)window.cameraFPSWeaponZoom(false);setScreen('home');};
 document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('selected',x.dataset.type===aimType));document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('selected',x.dataset.color===aimColor));
@@ -147,8 +147,8 @@ updateAmmo();drawAim();
  function cyl(p,r1,r2,len,m,x,y,z,axis='z',segments=32){const o=new T.Mesh(new T.CylinderGeometry(r1,r2,len,segments),m);o.position.set(x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;else if(axis==='x')o.rotation.z=Math.PI/2;p.add(o);return o;}
  function ball(p,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o;}
  function ring(p,r,t,m,x,y,z,axis='z'){const o=new T.Mesh(new T.TorusGeometry(r,t,12,40),m);o.position.set(x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;else if(axis==='x')o.rotation.y=Math.PI/2;p.add(o);return o;}
- // K2-style service rifle game prop: distinctive receiver, handguard, carry handle,
- // folding stock, curved magazine and iron sights. Visual approximation only.
+ // PUBG-style M416-inspired game prop: free-float railed handguard, low optic,
+ // adjustable stock, curved magazine and detailed receiver. Original visual interpretation.
  // Receiver and upper cover.
  box(gun,.72,.43,1.02,receiver,0,.02,.02);
  box(gun,.75,.075,.92,receiverEdge,0,.245,-.02);
@@ -162,7 +162,7 @@ updateAmmo();drawAim();
  cyl(gun,.043,.043,.03,steel,-.386,.015,.09,'x');
  box(gun,.16,.09,.17,black,-.39,.19,-.30);
  box(gun,.09,.045,.12,steel,-.405,.19,-.30);
- // K2-style long, gently tapered-looking polymer handguard with cooling vents.
+ // M416-inspired free-float handguard with continuous accessory rails and cooling slots.
  box(gun,.61,.39,1.52,polymer,0,.005,-1.18);
  box(gun,.64,.055,1.48,receiverEdge,0,.225,-1.18);
  box(gun,.64,.055,1.48,black,0,-.215,-1.18);
@@ -200,16 +200,20 @@ updateAmmo();drawAim();
  box(gun,.055,.22,.07,steel,0,.36,-3.40);
  box(gun,.34,.045,.15,black,0,.48,-3.40);
  ring(gun,.17,.025,steel,0,.37,-3.40,'x');
- // Integrated carry-handle / rear iron-sight profile, characteristic top line.
- box(gun,.25,.12,.72,black,0,.36,.08);
- box(gun,.34,.055,.62,receiverEdge,0,.45,.04);
- box(gun,.18,.12,.30,black,0,.54,.02);
- box(gun,.12,.045,.20,steel,0,.61,.02);
- box(gun,.08,.12,.10,black,0,.65,-.18);
- // Rear aperture sight and front sight notch details.
- ring(gun,.105,.025,steel,0,.59,.31,'x');
- box(gun,.035,.14,.06,black,0,.59,.31);
- // Folding stock: open side struts and polymer shoulder pad.
+ // Low-profile M416-inspired top rail and compact red-dot optic.
+ box(gun,.28,.075,.78,black,0,.34,-.10);
+ for(let i=0;i<18;i++)box(gun,.30,.025,.035,steel,0,.392,-.47+i*.043);
+ const optic=new T.Group();optic.position.set(0,.48,-.02);gun.add(optic);
+ box(optic,.20,.12,.22,black,0,-.055,0);
+ box(optic,.16,.045,.20,receiverEdge,0,-.125,0);
+ cyl(optic,.105,.105,.18,darkSteel,0,.025,-.015,'x');
+ const opticGlass=new T.Mesh(new T.CircleGeometry(.082,32),glass);opticGlass.position.set(.096,.025,-.015);opticGlass.rotation.y=Math.PI/2;optic.add(opticGlass);
+ ring(optic,.095,.018,steel,.105,.025,-.015,'x');
+ box(optic,.045,.06,.12,black,-.10,.01,0);
+ // Flip-up rear sight folded close to the rail.
+ box(gun,.12,.075,.13,black,0,.43,.31);
+ box(gun,.035,.09,.045,steel,0,.49,.31);
+ // Adjustable six-position stock with reinforced cheek rest and rubber shoulder pad.
  box(gun,.28,.13,.50,black,0,.12,.72);
  cyl(gun,.085,.085,.74,darkSteel,0,.08,1.03);
  box(gun,.12,.11,.72,receiverEdge,-.17,.12,1.08);
@@ -266,11 +270,26 @@ updateAmmo();drawAim();
  box(rightArm,.44,.035,.26,seam,.62,-.84,.59);
  const rthumb=ball(rightArm,.12,-.43,.17,.13,.12,.34,glove);rthumb.rotation.z=-.55;
  box(rightArm,.13,.045,.22,glovePad,.13,-.43,.20);
+ // Animated bolt carrier and charging handle, built as separate moving parts.
+ const boltGroup=new T.Group();gun.add(boltGroup);
+ box(boltGroup,.055,.12,.40,steel,-.405,.135,-.02);
+ box(boltGroup,.07,.065,.16,black,-.43,.18,-.18);
+ const boltKnob=ball(boltGroup,-.455,.19,.19,.055,.055,.055,steel);
+ const triggerPivot=new T.Group();triggerPivot.position.set(-.035,-.30,.43);gun.add(triggerPivot);
+ const triggerBlade=box(triggerPivot,.025,.13,.035,steel,0,-.045,-.005);
+ // Additional rail covers, sling points and selector markings give the receiver
+ // the layered, manufactured appearance of a modern service-rifle prop.
+ for(const side of [-1,1]){
+   box(gun,.035,.055,.52,black,side*.34,-.205,-1.20);
+   for(let i=0;i<8;i++)box(gun,.042,.025,.045,receiverEdge,side*.36,-.24,-.88-i*.085);
+ }
+ ring(gun,.075,.018,steel,-.39,-.06,.48,'x');
+ box(gun,.035,.06,.12,bronze,-.405,-.08,.25);
  // Rear-left three-quarter framing. Barrel's horizontal projection is centered on the reticle.
  gun.scale.setScalar(1.12);gun.position.set(.96,-1.12,-.10);
  const idleRotation=new T.Euler(-.055,.18,-.075);gun.rotation.copy(idleRotation);
  const clock=new T.Clock();
- const animation={recoil:0,reloadAt:-10,zoom:0,zoomTarget:0};
+ const animation={recoil:0,reloadAt:-10,zoom:0,zoomTarget:0,bolt:0};
  // Layered amber muzzle flare: no opaque white ball; short tapered flame and hot core.
  const flashMat=new T.MeshBasicMaterial({color:0xffa13b,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
  const flashInnerMat=new T.MeshBasicMaterial({color:0xffe5a1,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
@@ -292,17 +311,30 @@ updateAmmo();drawAim();
  window.addEventListener('resize',resize);resize();
  function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();
    animation.recoil=Math.max(0,animation.recoil-.055);const kick=animation.recoil;
+   animation.bolt=Math.max(0,animation.bolt-.12);
    animation.zoom+=(animation.zoomTarget-animation.zoom)*.105;
-   const aim=animation.zoom,rt=t-animation.reloadAt;let drop=0,tilt=0,dip=0,pull=0;
-   if(rt>=0&&rt<1.35){if(rt<.22){const p=rt/.22;drop=-.72*p;tilt=-.18*p;dip=-.10*p;}else if(rt<.55){drop=-.72;tilt=-.18;dip=-.10;}else if(rt<.86){const p=(rt-.55)/.31;drop=-.72*(1-p);tilt=-.18*(1-p);dip=-.10*(1-p);}else if(rt<1.08){pull=-.15*(1-(rt-.86)/.22);}}
-   magazine.position.y=-.69+drop;magazine.rotation.x=tilt;chargingHandle.position.z=pull;
+   const aim=animation.zoom,rt=t-animation.reloadAt;let drop=0,tilt=0,dip=0,pull=0,magZ=0;
+   // Full reload sequence: cant the rifle, remove the magazine, seat a fresh one,
+   // then rack the charging handle and let the bolt return forward.
+   if(rt>=0&&rt<1.35){
+     if(rt<.18){const p=rt/.18;dip=-.10*p;tilt=-.08*p;}
+     else if(rt<.43){const p=(rt-.18)/.25;dip=-.10;drop=-p*.92;magZ=-p*.16;tilt=-.08;}
+     else if(rt<.66){drop=-.92;magZ=-.16;dip=-.10;tilt=-.08;}
+     else if(rt<.91){const p=(rt-.66)/.25;drop=-.92*(1-p);magZ=-.16*(1-p);dip=-.10*(1-p);tilt=-.08*(1-p);}
+     else if(rt<1.16){const p=(rt-.91)/.25;pull=-.24*Math.min(1,p*2);dip=-.025;}
+     else if(rt<1.35){const p=(rt-1.16)/.19;pull=-.24*(1-p);dip=-.025*(1-p);}
+   }
+   magazine.position.set(0,-.69+drop,-.04+magZ);magazine.rotation.x=tilt;magazine.rotation.z=drop<-.1?-.12:0;
+   chargingHandle.position.z=pull;
+   boltGroup.position.z=-animation.bolt*.16+(pull<0?pull*.55:0);
+   triggerPivot.rotation.x=-kick*.22;
    // During reload the support hand leaves the foregrip, reaches the magazine,
    // holds it briefly, then returns to the handguard. The firing hand braces the grip.
    const reachIn=rt>=.16&&rt<.48?Math.min(1,(rt-.16)/.20):rt>=.48&&rt<.78?1:rt>=.78&&rt<1.08?Math.max(0,1-(rt-.78)/.30):0;
    // Hands are intentionally hidden: this build presents a clean weapon-only view.
    const idleX=.96,aimX=.18,idleY=-1.12,aimY=-.64,idleZ=-.10,aimZ=.26;
    gun.position.set(idleX+(aimX-idleX)*aim, idleY+(aimY-idleY)*aim+Math.sin(t*1.55)*.012+dip+kick*.48, idleZ+(aimZ-idleZ)*aim+kick*.42);
-   gun.rotation.set(idleRotation.x+(-.018-idleRotation.x)*aim-kick*.23+Math.sin(t*1.55)*.004,idleRotation.y+(.025-idleRotation.y)*aim-kick*.035,idleRotation.z+(-.018-idleRotation.z)*aim+Math.sin(t*1.2)*.003);
+   gun.rotation.set(idleRotation.x+(-.018-idleRotation.x)*aim-kick*.23+Math.sin(t*1.55)*.004+dip,idleRotation.y+(.025-idleRotation.y)*aim-kick*.035,idleRotation.z+(-.018-idleRotation.z)*aim+Math.sin(t*1.2)*.003+tilt*.12);
    const flash=kick>.58?Math.max(0,(kick-.58)/.42):0;
    flashCore.material.opacity=flash*.95;flashCore.scale.setScalar(.65+flash*1.15);
    flareOuter.material.opacity=flash*.78;flareInner.material.opacity=flash*.96;
@@ -311,7 +343,7 @@ updateAmmo();drawAim();
    renderer.render(scene,camera);
  }
  render();
- window.cameraFPSWeaponKick=()=>{animation.recoil=1;};
+ window.cameraFPSWeaponKick=()=>{animation.recoil=1;animation.bolt=1;};
  window.cameraFPSWeaponReload=()=>{animation.reloadAt=clock.getElapsedTime();};
  window.cameraFPSWeaponZoom=(enabled)=>{animation.zoomTarget=enabled?1:0;};
 })();
