@@ -66,114 +66,133 @@ updateAmmo();drawAim();
 (function(){
  const canvas=document.getElementById('weapon3d');
  if(!canvas||!window.THREE)return;
- const THREE=window.THREE;
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(34,1,.1,100);
- camera.position.set(-0.72,0.12,8.8);
- camera.lookAt(-0.12,0,-1.3);
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ const T=window.THREE, scene=new T.Scene();
+ const camera=new T.PerspectiveCamera(31,1,.1,100);
+ camera.position.set(-.72,.10,8.8);
+ camera.lookAt(-.12,-.02,-1.25);
+ const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.25;
- scene.add(new THREE.HemisphereLight(0xc8e5ff,0x151b24,2.0));
- const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-3,5,6);scene.add(key);
- const rim=new THREE.DirectionalLight(0x72dccc,2.2);rim.position.set(4,2,-5);scene.add(rim);
- const fill=new THREE.PointLight(0x8aa9c7,1.2,12);fill.position.set(0,-2,4);scene.add(fill);
- const mat=(color,metalness=0,roughness=.5)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
- const steel=mat(0x394957,.88,.28),edge=mat(0x91a3af,.82,.23),black=mat(0x101923,.35,.42),rubber=mat(0x202b34,.05,.88),accent=mat(0x43c4b2,.55,.3),glass=new THREE.MeshPhysicalMaterial({color:0x6eb6c6,metalness:.35,roughness:.12,transparent:true,opacity:.78});
- const glove=mat(0x9c8875,.05,.83),gloveLight=mat(0xc9b59f,.04,.78),fabric=mat(0x26394b,.08,.9),dark=mat(0x080e15,.2,.6);
- const gun=new THREE.Group();scene.add(gun);
- function box(parent,w,h,d,material,x,y,z,bevel=.04){
-  const g=new THREE.BoxGeometry(w,h,d,1,1,1);
-  const m=new THREE.Mesh(g,material);m.position.set(x,y,z);parent.add(m);return m;
+ renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.toneMapping=T.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.28;
+ scene.add(new T.HemisphereLight(0xdcecff,0x101722,2.15));
+ const key=new T.DirectionalLight(0xfff1df,3.3);key.position.set(-4,5,7);scene.add(key);
+ const fill=new T.DirectionalLight(0x8eb9d2,2.1);fill.position.set(4,1,3);scene.add(fill);
+ const rim=new T.DirectionalLight(0x6bd8ca,2.5);rim.position.set(-2,3,-5);scene.add(rim);
+ const mat=(color,metalness=0,roughness=.5)=>new T.MeshStandardMaterial({color,metalness,roughness});
+ const receiver=mat(0x202832,.72,.3), receiverEdge=mat(0x52616b,.8,.26), black=mat(0x0a1016,.22,.48), polymer=mat(0x151e27,.08,.7), rubber=mat(0x20272d,.02,.92), steel=mat(0x78858b,.9,.23), darkSteel=mat(0x303b43,.88,.31), bronze=mat(0x88745b,.72,.34), glass=new T.MeshPhysicalMaterial({color:0x6caebc,metalness:.22,roughness:.1,transparent:true,opacity:.72,clearcoat:1,clearcoatRoughness:.08}), lens=new T.MeshPhysicalMaterial({color:0x193d4d,metalness:.35,roughness:.08,transparent:true,opacity:.9,clearcoat:1}), glove=mat(0x171d22,.02,.84), glovePad=mat(0x303a40,.08,.78), fabric=mat(0x202c37,.02,.94), seam=mat(0x64727b,.05,.9);
+ const gun=new T.Group();scene.add(gun);
+ function box(p,w,h,d,m,x,y,z){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o;}
+ function cyl(p,r1,r2,len,m,x,y,z,axis='z',segments=32){const o=new T.Mesh(new T.CylinderGeometry(r1,r2,len,segments),m);o.position.set(x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;else if(axis==='x')o.rotation.z=Math.PI/2;p.add(o);return o;}
+ function ball(p,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o;}
+ function ring(p,r,t,m,x,y,z,axis='z'){const o=new T.Mesh(new T.TorusGeometry(r,t,12,40),m);o.position.set(x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;else if(axis==='x')o.rotation.y=Math.PI/2;p.add(o);return o;}
+ // Main receiver: a recognizable modern carbine silhouette, presented from the rear-left.
+ box(gun,.70,.39,.92,receiver,0,.02,.02);
+ box(gun,.72,.075,.82,receiverEdge,0,.245,-.02);
+ box(gun,.66,.12,.78,black,0,-.22,.02);
+ // Upper receiver facets and left-side controls/details.
+ box(gun,.68,.16,.72,receiver,0,.17,-.10);
+ box(gun,.025,.12,.39,steel,-.354,.08,-.13);
+ box(gun,.13,.045,.34,darkSteel,-.39,.08,-.14);
+ cyl(gun,.055,.055,.035,steel,-.365,.015,.23,'x');
+ cyl(gun,.045,.045,.028,steel,-.368,.015,.08,'x');
+ box(gun,.20,.10,.22,black,-.37,.19,-.28);
+ box(gun,.13,.055,.16,steel,-.39,.19,-.28);
+ // Charging handle and rear receiver end.
+ box(gun,.25,.12,.18,black,0,.30,.40);
+ box(gun,.34,.08,.20,steel,0,.35,.39);
+ // Long free-float handguard, octagonal-looking layered shell.
+ box(gun,.58,.38,1.46,polymer,0,.005,-1.13);
+ box(gun,.62,.055,1.42,receiverEdge,0,.225,-1.13);
+ box(gun,.62,.055,1.42,black,0,-.215,-1.13);
+ box(gun,.055,.31,1.39,receiverEdge,-.30,.005,-1.13);
+ box(gun,.055,.31,1.39,black,.30,.005,-1.13);
+ // M-LOK-like recessed slots and machined rail segments along both sides.
+ for(let i=0;i<8;i++){
+  const z=-.57-i*.16;
+  box(gun,.018,.09,.085,black,-.334,.01,z);
+  box(gun,.018,.09,.085,black,.334,.01,z);
+  box(gun,.07,.025,.035,steel,-.342,.01,z);
+  box(gun,.07,.025,.035,steel,.342,.01,z);
  }
- function cyl(parent,r1,r2,len,material,x,y,z,rotX=Math.PI/2){
-  const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,24),material);
-  m.position.set(x,y,z);m.rotation.x=rotX;parent.add(m);return m;
- }
- function sphere(parent,x,y,z,sx,sy,sz,material){
-  const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
- }
- // Rifle points away from the camera along -Z, toward the center of the view.
- box(gun,.72,.48,1.22,steel,.12,-.02,-.1);
- box(gun,.77,.08,1.18,edge,.12,.25,-.12);
- box(gun,.66,.13,.92,black,.12,-.28,-.02);
- // Long forward barrel and muzzle, with the muzzle farthest from the player.
- cyl(gun,.105,.105,2.25,steel,.12,.035,-1.82);
- cyl(gun,.16,.16,.22,black,.12,.035,-2.97);
- cyl(gun,.115,.115,.05,edge,.12,.035,-3.1);
- // Handguard with grooves and rail.
- box(gun,.53,.37,1.28,black,.12,-.02,-1.48);
- box(gun,.57,.055,1.25,edge,.12,.205,-1.47);
- for(let i=0;i<9;i++){
-  box(gun,.018,.025,.1,edge,-.16,-.02,-.96-i*.125);
-  box(gun,.018,.025,.1,edge,.40,-.02,-.96-i*.125);
- }
- // Receiver details, top rail, optic.
- box(gun,.76,.12,.78,edge,.12,.30,-.03);
- for(let i=0;i<13;i++) box(gun,.055,.07,.09,steel,-.22+i*.056,.38,-.05);
- box(gun,.28,.22,.52,black,.12,.48,-.25);
- // Detailed low-profile optic: housing, front/rear lens rings and adjustment turrets.
- cyl(gun,.17,.17,.62,black,.12,.61,-.25,Math.PI/2);
- const opticFront=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,10,32),edge);opticFront.position.set(.12,.61,-.59);gun.add(opticFront);
- const opticRear=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,10,32),edge);opticRear.position.set(.12,.61,.09);gun.add(opticRear);
- cyl(gun,.135,.135,.025,glass,.12,.61,-.61,Math.PI/2);
- cyl(gun,.135,.135,.025,glass,.12,.61,.11,Math.PI/2);
- cyl(gun,.09,.09,.18,black,.12,.79,-.25,0);
- cyl(gun,.075,.075,.035,edge,.12,.89,-.25,0);
- cyl(gun,.075,.075,.035,edge,.12,.33,-.25,0);
- box(gun,.34,.055,.48,edge,.12,.82,-.25);
- for(let k=0;k<5;k++)box(gun,.025,.025,.08,edge,-.035+k*.075,.61,-.25);
- // Rear stock sits close to the viewer.
- box(gun,.5,.43,.8,black,.12,-.03,.88);
- box(gun,.43,.32,.48,rubber,.12,-.04,1.38);
- box(gun,.5,.08,.18,edge,.12,-.23,1.53);
- // Magazine and trigger guard.
- const mag=new THREE.Mesh(new THREE.BoxGeometry(.34,.88,.48),black);mag.position.set(.12,-.67,.16);mag.rotation.x=-.12;gun.add(mag);
- box(gun,.37,.09,.5,edge,.12,-1.1,.16);
- const trigger=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,8,24,Math.PI),edge);trigger.position.set(.13,-.35,.42);trigger.rotation.y=Math.PI/2;gun.add(trigger);
- box(gun,.14,.09,.22,accent,-.31,.02,-.22);
- // Hands and forearms: sculpted rounded forms, placed around the weapon.
- const leftArm=new THREE.Group();gun.add(leftArm);
- const sleeve1=sphere(leftArm,-.55,-1.08,-.12,.42,.75,.48,fabric);sleeve1.rotation.z=-.22;
- const leftPalm=sphere(leftArm,-.37,-.43,-1.12,.32,.25,.42,glove);leftPalm.rotation.x=-.2;
- // Fingers curl around the foregrip.
+ // Top Picatinny rail with repeated cross slots.
+ box(gun,.20,.09,1.68,black,0,.285,-.93);
+ for(let i=0;i<19;i++)box(gun,.24,.035,.045,steel,0,.342,-.18-i*.084);
+ // Barrel, gas block, front sight and a ported muzzle device.
+ cyl(gun,.105,.105,2.12,darkSteel,0,.025,-2.72);
+ cyl(gun,.16,.16,.23,black,0,.025,-1.92);
+ box(gun,.25,.20,.23,receiverEdge,0,.05,-1.94);
+ cyl(gun,.13,.13,.22,black,0,.025,-3.78);
+ cyl(gun,.115,.115,.10,steel,0,.025,-3.94);
+ ring(gun,.12,.025,steel,0,.025,-3.84);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;const p=box(gun,.035,.07,.07,black,Math.cos(a)*.12,.025+Math.sin(a)*.12,-3.79);p.rotation.z=a;}
+ // Front post and protective ears.
+ box(gun,.08,.28,.10,black,0,.20,-3.35);
+ ring(gun,.16,.025,steel,0,.30,-3.35,'x');
+ box(gun,.30,.045,.14,black,0,.34,-3.35);
+ // Low-profile variable optic with clear front/rear glass, turrets and mounting feet.
+ box(gun,.34,.09,.52,black,0,.40,-.52);
+ cyl(gun,.18,.18,.62,black,0,.57,-.52);
+ ring(gun,.175,.035,steel,0,.57,-.86);
+ ring(gun,.175,.035,steel,0,.57,-.18);
+ cyl(gun,.14,.14,.018,lens,0,.57,-.875);
+ cyl(gun,.14,.14,.018,glass,0,.57,-.165);
+ cyl(gun,.09,.09,.17,black,0,.76,-.52,'y');
+ cyl(gun,.075,.075,.035,steel,0,.86,-.52,'y');
+ cyl(gun,.075,.075,.035,steel,0,.38,-.52,'y');
+ box(gun,.39,.045,.50,receiverEdge,0,.90,-.52);
+ // Rear stock: buffer tube, adjustable cheek rest and rubber butt pad.
+ cyl(gun,.15,.15,.82,darkSteel,0,.015,.82);
+ box(gun,.43,.12,.54,black,0,.20,1.14);
+ box(gun,.39,.10,.60,polymer,0,-.02,1.19);
+ box(gun,.47,.46,.18,rubber,0,-.06,1.50);
+ box(gun,.48,.055,.16,steel,0,-.31,1.48);
+ box(gun,.28,.12,.24,receiverEdge,0,.31,1.10);
+ // Angled pistol grip with molded finger grooves.
+ const grip=box(gun,.30,.62,.40,polymer,.02,-.48,.39);grip.rotation.x=-.22;grip.rotation.z=-.13;
+ for(let i=0;i<4;i++)box(gun,.31,.035,.055,rubber,.02,-.34-i*.105,.60);
+ // Curved magazine silhouette and base plate.
+ const mag=box(gun,.34,.83,.48,black,0,-.68,-.03);mag.rotation.x=-.10;mag.rotation.z=-.035;
+ box(gun,.37,.09,.52,rubber,0,-1.12,-.07);
+ box(gun,.27,.025,.39,steel,0,-1.17,-.07);
+ // Trigger guard, trigger and selector.
+ ring(gun,.17,.025,steel,0,-.30,.43,'x');
+ box(gun,.035,.18,.04,steel,-.03,-.34,.43);
+ cyl(gun,.055,.055,.06,steel,-.37,-.05,.23,'x');
+ box(gun,.16,.05,.12,bronze,-.39,-.11,.23);
+ // Handguard front grip and accessory rail detail.
+ box(gun,.23,.08,.20,black,-.02,-.28,-1.42);
+ box(gun,.18,.34,.17,rubber,-.02,-.46,-1.42);
+ ring(gun,.10,.018,steel,-.02,-.60,-1.42,'x');
+ // Arms and hands, with separate glove panels, knuckles and finger shapes.
+ const leftArm=new T.Group();gun.add(leftArm);
+ const ls=ball(leftArm,-.55,-1.12,-.72,.43,.76,.52,fabric);ls.rotation.z=-.22;
+ ball(leftArm,-.39,-.54,-1.34,.31,.25,.40,glove);
  for(let i=0;i<4;i++){
-  const x=-.57+i*.13;
-  const finger=sphere(leftArm,x,-.34,-1.38,.075,.105,.36,gloveLight);
-  finger.rotation.x=-.14;
-  sphere(leftArm,x,-.34,-1.65,.073,.085,.12,glove);
+  const x=-.58+i*.12;
+  const f=ball(leftArm,x,-.40,-1.57,.075,.105,.31,glovePad);f.rotation.x=-.13;
+  ball(leftArm,x,-.39,-1.80,.07,.08,.12,glove);
+  ball(leftArm,x,-.31,-1.54,.052,.055,.09,seam);
  }
- const leftThumb=sphere(leftArm,-.12,-.49,-1.26,.12,.11,.35,gloveLight);leftThumb.rotation.y=-.25;
- const rightArm=new THREE.Group();gun.add(rightArm);
- const sleeve2=sphere(rightArm,.62,-1.13,.48,.43,.75,.48,fabric);sleeve2.rotation.z=.2;
- const palm=sphere(rightArm,.37,-.45,.58,.34,.28,.42,glove);palm.rotation.x=.15;
- // Four fingers wrap the pistol grip; thumb crosses the receiver side.
+ const lthumb=ball(leftArm,-.12,-.57,-1.46,.12,.11,.30,glove);lthumb.rotation.y=-.25;
+ const rightArm=new T.Group();gun.add(rightArm);
+ const rs=ball(rightArm,.62,-1.12,.62,.45,.78,.52,fabric);rs.rotation.z=.2;
+ ball(rightArm,.37,-.53,.47,.32,.27,.38,glove);
  for(let i=0;i<4;i++){
-  const finger=sphere(rightArm,.48+i*.085,-.59,.34,.075,.13,.3,gloveLight);
-  finger.rotation.x=-.15;
+  const f=ball(rightArm,.43+i*.085,-.65,.26,.075,.13,.29,glovePad);f.rotation.x=-.14;
+  ball(rightArm,.44+i*.085,-.70,.08,.065,.08,.12,glove);
  }
- const thumb=sphere(rightArm,.12,-.36,.22,.13,.12,.38,glove);thumb.rotation.z=-.55;
- // Slight diagonal FPS presentation, with the muzzle aimed at the screen center.
- gun.position.set(.32,-1.32,-.12);
- // Rear-left three-quarter angle: show the left receiver, handguard and optic profile.
- gun.rotation.set(-.09,-.34,-.105);
- const clock=new THREE.Clock();
- function resize(){
-  const w=canvas.clientWidth||600,h=canvas.clientHeight||450;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
- }
+ const rthumb=ball(rightArm,.12,-.43,.17,.13,.12,.34,glove);rthumb.rotation.z=-.55;
+ // Rear-left three-quarter framing. Barrel's horizontal projection is centered on the reticle.
+ gun.position.set(.48,-1.34,-.10);
+ gun.rotation.set(-.075,.22,-.09);
+ const clock=new T.Clock();
+ function resize(){const w=canvas.clientWidth||700,h=canvas.clientHeight||560;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas.parentElement);
  window.addEventListener('resize',resize);resize();
- function render(){
-  requestAnimationFrame(render);
-  const t=clock.getElapsedTime();
-  if(!gun.userData.kick)gun.position.y=-1.32+Math.sin(t*1.7)*.018;
-  renderer.render(scene,camera);
- }
+ function render(){requestAnimationFrame(render);const t=clock.getElapsedTime();if(!gun.userData.kick)gun.position.y=-1.34+Math.sin(t*1.65)*.014;renderer.render(scene,camera);}
  render();
- window.cameraFPSWeaponKick=()=>{gun.position.z=.18;gun.rotation.x=-.16;setTimeout(()=>{gun.position.z=-.12;gun.rotation.x=-.09;},85);};
- window.cameraFPSWeaponReload=()=>{gun.rotation.x=.16;gun.position.y=-1.55;setTimeout(()=>{gun.rotation.x=-.09;gun.position.y=-1.32;},720);};
+ window.cameraFPSWeaponKick=()=>{gun.position.z=.12;gun.rotation.x=-.13;setTimeout(()=>{gun.position.z=-.10;gun.rotation.x=-.075;},85);};
+ window.cameraFPSWeaponReload=()=>{gun.rotation.x=.14;gun.position.y=-1.57;setTimeout(()=>{gun.rotation.x=-.075;gun.position.y=-1.34;},720);};
 })();
 </script></body></html>
